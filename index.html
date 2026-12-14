@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>home — OKINAWA 2026 | A Slow Coastal Journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+TC:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-warm: #F2F0EB;
+      --ink-navy: #1C2B5E;
+      --accent-teal: #68ACB9;
+      --surface-white: #FFFFFF;
+      --text-body: #3A3F4B;
+      --text-muted: rgba(28, 43, 94, 0.56);
+      --line-subtle: rgba(28, 43, 94, 0.14);
+      --line-timeline: rgba(28, 43, 94, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-warm);
+      color: var(--text-body);
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-warm);
+      overflow-x: hidden;
+    }
+
+    .font-serif-en {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-sans-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Magasinn 風格進場微動畫 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes blockExpand {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    /* 頂部極簡導覽列 */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(242, 240, 235, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 4vw, 32px);
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink-navy);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-teal);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 3vw, 28px);
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--ink-navy);
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      opacity: 0.72;
+      transition: opacity 0.2s ease;
+      padding: 6px 0;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      opacity: 1;
+    }
+
+    .nav-link .en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .nav-link .zh {
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 560px) {
+      .nav-link .zh {
+        display: none;
+      }
+    }
+
+    /* 主容器 */
+    .page-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 4vw, 32px);
+    }
+
+    /* Hero 區塊 — Magasinn Kyoto 人文策展與非對稱幾何色塊 */
+    .hero-section {
+      position: relative;
+      padding: clamp(44px, 8vw, 84px) 0 clamp(40px, 6vw, 68px);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(24px, 5vw, 56px);
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .hero-section {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+
+    .hero-eyebrow {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-teal);
+      margin-bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 28px;
+      height: 1.5px;
+      background-color: var(--accent-teal);
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(54px, 9vw, 88px);
+      font-weight: 500;
+      line-height: 0.94;
+      color: var(--ink-navy);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(20px, 3vw, 26px);
+      color: var(--ink-navy);
+      opacity: 0.85;
+      margin-top: 10px;
+    }
+
+    .hero-desc {
+      margin-top: 22px;
+      font-size: 14px;
+      color: var(--text-body);
+      max-width: 440px;
+      line-height: 1.85;
+    }
+
+    /* 右側當代建築幾何色塊組 */
+    .hero-art {
+      position: relative;
+      height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 820px) {
+      .hero-art {
+        height: 220px;
+      }
+    }
+
+    .block-navy {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 74%;
+      height: 82%;
+      background-color: var(--ink-navy);
+      border-radius: 2px;
+      padding: 26px;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform-origin: right center;
+      animation: blockExpand 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      box-shadow: 0 20px 40px rgba(28, 43, 94, 0.12);
+    }
+
+    .block-teal {
+      position: absolute;
+      bottom: 0;
+      left: 4%;
+      width: 54%;
+      height: 52%;
+      background-color: var(--accent-teal);
+      border-radius: 2px;
+      padding: 20px;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      transition: transform 0.5s ease;
+    }
+
+    .hero-art:hover .block-teal {
+      transform: translate(6px, -6px);
+    }
+
+    .block-navy-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    .block-navy-date {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      line-height: 1.15;
+      text-align: right;
+    }
+
+    .block-teal-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .block-teal-sub {
+      font-size: 13px;
+      margin-top: 2px;
+      opacity: 0.95;
+    }
+
+    /* 區塊通用標題 */
+    .sec-header {
+      padding-top: 64px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--line-subtle);
+      padding-bottom: 14px;
+    }
+
+    .sec-kicker {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-teal);
+      margin-bottom: 4px;
+    }
+
+    .sec-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(30px, 5vw, 40px);
+      font-weight: 600;
+      color: var(--ink-navy);
+      line-height: 1.1;
+    }
+
+    .sec-title-zh {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-navy);
+      opacity: 0.75;
+    }
+
+    /* =========================================
+       去趣風格互動式路線縮圖檢視器
+    ========================================= */
+    .route-viewer {
+      background: var(--surface-white);
+      border-radius: 16px;
+      border: 1px solid var(--line-subtle);
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(28, 43, 94, 0.05);
+      margin-bottom: 48px;
+    }
+
+    /* 頂部日期切換條（仿截圖一） */
+    .map-day-tabs {
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      padding: 0 12px;
+      border-bottom: 1px solid var(--line-subtle);
+      background: var(--surface-white);
+      scrollbar-width: none;
+    }
+    .map-day-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .map-day-tab {
+      appearance: none;
+      background: none;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 14px 14px 12px;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .map-day-tab:hover {
+      color: var(--ink-navy);
+    }
+
+    .map-day-tab.active {
+      color: var(--ink-navy);
+      font-weight: 600;
+      border-bottom-color: var(--ink-navy);
+    }
+
+    /* 地圖畫布區 */
+    .map-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: clamp(290px, 44vw, 390px);
+      background: #E8F1F3;
+      overflow: hidden;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .map-canvas-wrap:active {
+      cursor: grabbing;
+    }
+
+    .map-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      user-select: none;
+    }
+
+    /* 右上角縮放控制鈕（仿截圖一 + / -） */
+    .map-controls {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-white);
+      border-radius: 10px;
+      border: 1px solid var(--line-subtle);
+      box-shadow: 0 4px 14px rgba(28, 43, 94, 0.1);
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .map-ctrl-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      width: 36px;
+      height: 36px;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--ink-navy);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+
+    .map-ctrl-btn:hover {
+      background: var(--bg-warm);
+    }
+
+    .map-ctrl-btn + .map-ctrl-btn {
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    /* 左上角當日完整 Google Maps 多點路線按鈕 */
+    .full-route-btn {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--ink-navy);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(28, 43, 94, 0.18);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .full-route-btn:hover {
+      background: var(--accent-teal);
+      transform: translateY(-1px);
+    }
+
+    /* 底部橫向滑動景點條（仿截圖一底部卡片列） */
+    .map-strip-wrap {
+      background: var(--surface-white);
+      border-top: 1px solid var(--line-subtle);
+      padding: 14px 16px;
+    }
+
+    .map-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .map-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .strip-day-badge {
+      flex-shrink: 0;
+      border: 1.5px solid var(--accent-teal);
+      background: rgba(104, 172, 185, 0.08);
+      border-radius: 10px;
+      padding: 8px 12px;
+      text-align: center;
+      min-width: 88px;
+    }
+
+    .strip-day-badge strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-navy);
+    }
+
+    .strip-day-badge span {
+      display: block;
+      font-size: 11px;
+      color: var(--accent-teal);
+      font-weight: 500;
+      margin-top: 1px;
+    }
+
+    .strip-arrow {
+      flex-shrink: 0;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .strip-spot-card {
+      appearance: none;
+      flex-shrink: 0;
+      background: var(--bg-warm);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .strip-spot-card:hover,
+    .strip-spot-card.active {
+      background: var(--surface-white);
+      border-color: var(--ink-navy);
+      box-shadow: 0 4px 12px rgba(28, 43, 94, 0.08);
+    }
+
+    .strip-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--ink-navy);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .strip-spot-card.active .strip-num {
+      background: var(--accent-teal);
+    }
+
+    .strip-name {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-navy);
+      max-width: 130px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* =========================================
+       極簡雙欄垂直時間軸（嚴格參照截圖二排版）
+    ========================================= */
+    .day-section-block {
+      margin-bottom: 56px;
+    }
+
+    .day-banner {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding-left: 14px;
+      border-left: 3px solid var(--accent-teal);
+    }
+
+    .day-banner-left {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .day-banner-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--ink-navy);
+    }
+
+    .day-banner-date {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-teal);
+      letter-spacing: 0.06em;
+    }
+
+    .day-banner-theme {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-body);
+    }
+
+    .timeline-container {
+      background: var(--surface-white);
+      border-radius: 16px;
+      padding: clamp(20px, 4vw, 40px) clamp(16px, 4vw, 44px);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 112px 24px 1fr;
+      align-items: stretch;
+      transition: background-color 0.25s ease;
+    }
+
+    @media (max-width: 600px) {
+      .tl-item {
+        grid-template-columns: 86px 20px 1fr;
+      }
+    }
+
+    .tl-item.highlighted {
+      background-color: rgba(104, 172, 185, 0.08);
+      border-radius: 10px;
+    }
+
+    /* 左側時間區間 */
+    .tl-time {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink-navy);
+      letter-spacing: 0.02em;
+      padding-top: 2px;
+      padding-right: 10px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 600px) {
+      .tl-time {
+        font-size: 15px;
+        padding-right: 6px;
+      }
+    }
+
+    /* 中央垂直細線與圓點 */
+    .tl-axis {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .tl-axis::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background-color: var(--line-timeline);
+      transform: translateX(-50%);
+    }
+
+    .tl-item:first-child .tl-axis::before {
+      top: 10px;
+    }
+
+    .tl-item:last-child .tl-axis::before {
+      bottom: calc(100% - 14px);
+    }
+
+    .tl-dot {
+      position: relative;
+      z-index: 2;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-teal);
+      margin-top: 9px;
+      box-shadow: 0 0 0 4px var(--surface-white);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .tl-item.highlighted .tl-dot {
+      background-color: var(--ink-navy);
+      transform: scale(1.35);
+    }
+
+    /* 右側內容區 */
+    .tl-content {
+      padding-left: clamp(12px, 2.5vw, 24px);
+      padding-bottom: 30px;
+    }
+
+    .tl-item:last-child .tl-content {
+      padding-bottom: 4px;
+    }
+
+    .tl-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tl-titles {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+
+    .tl-name-zh {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink-navy);
+      line-height: 1.4;
+    }
+
+    .tl-name-en {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* 膠囊狀 MAP 按鈕（嚴格參照截圖二） */
+    .tl-map-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-warm);
+      color: var(--ink-navy);
+      text-decoration: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      padding: 5px 16px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .tl-map-pill:hover {
+      background-color: var(--ink-navy);
+      color: #FFFFFF;
+    }
+
+    .tl-desc {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: var(--text-body);
+      line-height: 1.75;
+      max-width: 600px;
+    }
+
+    .tl-divider {
+      margin-top: 26px;
+      height: 1px;
+      background-color: rgba(28, 43, 94, 0.08);
+      border: none;
+    }
+
+    .tl-item:last-child .tl-divider {
+      display: none;
+    }
+
+    /* =========================================
+       航班與住宿資訊（色塊與留白編排）
+    ========================================= */
+    .flight-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 700px) {
+      .flight-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .flight-card {
+      background: var(--surface-white);
+      border-radius: 14px;
+      border: 1px solid var(--line-subtle);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flight-card-top {
+      background: var(--ink-navy);
+      color: #FFFFFF;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .flight-card.return .flight-card-top {
+      background: var(--accent-teal);
+    }
+
+    .flight-card-body {
+      padding: 22px 20px;
+    }
+
+    .flight-times {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .flight-port strong {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--ink-navy);
+      line-height: 1.1;
+    }
+
+    .flight-port span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-body);
+      margin-top: 4px;
+    }
+
+    .flight-line {
+      flex: 1;
+      text-align: center;
+      position: relative;
+      padding: 0 8px;
+    }
+
+    .flight-line::before {
+      content: '';
+      display: block;
+      height: 1px;
+      background: var(--line-timeline);
+      margin-bottom: 6px;
+    }
+
+    .flight-line span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* 住宿卡片 */
+    .stay-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .stay-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stay-card {
+      background: var(--surface-white);
+      border-radius: 14px;
+      border: 1px solid var(--line-subtle);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .stay-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(28, 43, 94, 0.06);
+    }
+
+    .stay-tag {
+      display: inline-block;
+      background: rgba(104, 172, 185, 0.14);
+      color: var(--ink-navy);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .stay-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink-navy);
+      line-height: 1.4;
+    }
+
+    .stay-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .stay-addrs {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-subtle);
+      font-size: 12.5px;
+      color: var(--text-body);
+      line-height: 1.65;
+    }
+
+    .stay-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-copy {
+      appearance: none;
+      background: var(--bg-warm);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-navy);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-copy:hover {
+      background: rgba(104, 172, 185, 0.25);
+    }
+
+    /* =========================================
+       行李清單（純閱讀雜誌色塊卡片，無勾選框）
+    ========================================= */
+    .packing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    @media (max-width: 720px) {
+      .packing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pack-card {
+      background: var(--surface-white);
+      border-radius: 14px;
+      border: 1px solid var(--line-subtle);
+      overflow: hidden;
+    }
+
+    .pack-card-header {
+      background: var(--ink-navy);
+      color: #FFFFFF;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pack-card-header h3 {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    .pack-badge {
+      background: var(--accent-teal);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pack-list {
+      list-style: none;
+      padding: 18px 22px 22px;
+    }
+
+    .pack-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 13.5px;
+      color: var(--text-body);
+      line-height: 1.7;
+    }
+
+    .pack-list li + li {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(28, 43, 94, 0.1);
+    }
+
+    .pack-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--accent-teal);
+    }
+
+    .pack-list li + li::before {
+      top: 20px;
+    }
+
+    /* 頁尾 */
+    .site-footer {
+      margin-top: 84px;
+      background: var(--ink-navy);
+      color: rgba(255, 255, 255, 0.78);
+      padding: 40px clamp(16px, 4vw, 32px);
+    }
+
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      color: #FFFFFF;
+    }
+
+    .footer-meta {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    /* Toast 提示 */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: var(--ink-navy);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      box-shadow: 0 8px 24px rgba(28, 43, 94, 0.22);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部極簡導覽列 -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand-mark">
+        <span class="brand-dot"></span>
+        <span>home</span>
+      </a>
+      <nav class="nav-links" aria-label="主導覽">
+        <a href="#itinerary" class="nav-link active">
+          <span class="en">ITINERARY</span>
+          <span class="zh">行程路線</span>
+        </a>
+        <a href="#stay-flight" class="nav-link">
+          <span class="en">STAY &amp; FLIGHT</span>
+          <span class="zh">航班住宿</span>
+        </a>
+        <a href="#packing" class="nav-link">
+          <span class="en">PACKING</span>
+          <span class="zh">行李清單</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="page-wrap">
+
+    <!-- 封面策展區塊（Magasinn Kyoto 幾何色塊美學） -->
+    <section class="hero-section reveal">
+      <div>
+        <div class="hero-eyebrow">Okinawa Coastal Archive · Dec 2026</div>
+        <h1 class="hero-title">home</h1>
+        <p class="hero-subtitle">OKINAWA 2026 — A Slow Coastal Journal</p>
+        <p class="hero-desc">
+          沿著國道 58 號向北行駛，從那霸紅瓦老街、讀谷陶器聚落到本部町與古宇利島的翡翠海岸。以八日慢活節奏，收藏冬日沖繩的海風、建築與日常風味。
+        </p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="block-navy">
+          <span class="block-navy-label">Vol. 08 · Island Road Trip</span>
+          <div class="block-navy-date">
+            12.17 — 12.24<br />
+            <span style="font-size: 16px; opacity: 0.75;">Naha · Yomitan · Motobu</span>
+          </div>
+        </div>
+        <div class="block-teal">
+          <span class="block-teal-text">Self-Drive &amp; Coastal Walk</span>
+          <span class="block-teal-sub">8 Days · 2 Cars · Curated Route</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         SECTION 1: 行程路線與去趣互動縮圖
+    ====================================== -->
+    <section id="itinerary" class="reveal">
+      <div class="sec-header">
+        <div>
+          <div class="sec-kicker">01 · Route &amp; Timeline</div>
+          <h2 class="sec-title">Itinerary</h2>
+        </div>
+        <span class="sec-title-zh">八日海岸路線與時間軸</span>
+      </div>
+
+      <!-- 去趣風格互動式沖繩路線縮圖檢視器 -->
+      <div class="route-viewer">
+        <!-- 日期橫向切換條 -->
+        <div id="map-day-tabs" class="map-day-tabs" role="tablist"></div>
+
+        <!-- 互動 SVG 地圖縮圖 -->
+        <div id="map-canvas-wrap" class="map-canvas-wrap">
+          <a id="full-route-link" class="full-route-btn" href="#" target="_blank" rel="noopener noreferrer">
+            <span>開啟當日 Google Maps 多點路線 ↗</span>
+          </a>
+
+          <div class="map-controls">
+            <button type="button" class="map-ctrl-btn" onclick="zoomMap(0.25)" aria-label="放大">+</button>
+            <button type="button" class="map-ctrl-btn" onclick="zoomMap(-0.25)" aria-label="縮小">−</button>
+          </div>
+
+          <svg id="okinawa-map-svg" class="map-svg" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <pattern id="sea-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(28,43,94,0.04)" stroke-width="1" />
+              </pattern>
+            </defs>
+            <rect width="640" height="420" fill="#E6F0F2" />
+            <rect width="640" height="420" fill="url(#sea-grid)" />
+
+            <g id="map-viewport">
+              <!-- 沖繩本島地形輪廓（南至那霸、北至本部半島與古宇利島） -->
+              <path d="M 162,382 L 152,368 L 156,352 L 166,340 L 176,322 L 185,305 L 195,288 L 210,274 L 222,258 L 235,244 L 230,232 L 218,224 L 228,214 L 252,216 L 274,205 L 298,186 L 322,166 L 348,148 L 365,134 L 352,124 L 326,126 L 306,118 L 310,104 L 332,96 L 362,92 L 392,76 L 428,54 L 465,30 L 495,18 L 515,28 L 492,54 L 462,82 L 430,108 L 398,136 L 374,162 L 348,188 L 322,212 L 298,232 L 314,244 L 334,254 L 326,264 L 298,256 L 274,264 L 258,284 L 246,304 L 232,324 L 218,348 L 198,372 L 178,386 Z"
+                    fill="#F7F6F1" stroke="#B9CED4" stroke-width="2" stroke-linejoin="round" />
+
+              <!-- 古宇利島 -->
+              <ellipse cx="364" cy="80" rx="11" ry="8" fill="#F7F6F1" stroke="#B9CED4" stroke-width="1.8" />
+              <!-- 瀨長島 -->
+              <circle cx="152" cy="358" r="5" fill="#F7F6F1" stroke="#B9CED4" stroke-width="1.5" />
+              <!-- 伊江島 -->
+              <ellipse cx="276" cy="96" rx="14" ry="6" fill="#F7F6F1" stroke="#B9CED4" stroke-width="1.5" />
+
+              <!-- 國道 58 號與高速公路意象虛線 -->
+              <path d="M 168,342 Q 195,295 232,250 T 275,205 T 348,148 T 385,112"
+                    fill="none" stroke="rgba(104,172,185,0.45)" stroke-width="2" stroke-dasharray="4 4" />
+
+              <!-- 區域地名標示 -->
+              <g font-family="Noto Sans TC, sans-serif" font-size="10" fill="rgba(28,43,94,0.45)" font-weight="500">
+                <text x="190" y="346">那霸市</text>
+                <text x="206" y="308">浦添市</text>
+                <text x="236" y="272">北谷町</text>
+                <text x="205" y="210">讀谷村</text>
+                <text x="310" y="242">宇流麻市</text>
+                <text x="292" y="176">恩納村</text>
+                <text x="392" y="122">名護市</text>
+                <text x="315" y="114">本部町</text>
+                <text x="352" y="67">古宇利島</text>
+              </g>
+
+              <!-- 動態路線折線層 -->
+              <g id="map-route-layer"></g>
+              <!-- 動態編號標記層 -->
+              <g id="map-pins-layer"></g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 底部橫向滑動景點縮圖條 -->
+        <div class="map-strip-wrap">
+          <div id="map-strip" class="map-strip"></div>
+        </div>
+      </div>
+
+      <!-- 極簡雙欄垂直時間軸（嚴格參照截圖二排版） -->
+      <div id="timeline-wrapper"></div>
+    </section>
+
+    <!-- =====================================
+         SECTION 2: 航班與住宿資訊
+    ====================================== -->
+    <section id="stay-flight" class="reveal">
+      <div class="sec-header">
+        <div>
+          <div class="sec-kicker">02 · Flight &amp; Stay</div>
+          <h2 class="sec-title">Stay &amp; Flight</h2>
+        </div>
+        <span class="sec-title-zh">星宇航空班次與七晚旅宿</span>
+      </div>
+
+      <!-- 航班資訊色塊卡片 -->
+      <div class="flight-grid">
+        <article class="flight-card">
+          <div class="flight-card-top">
+            <span>Departure · 去程 2026/12/17 (四)</span>
+            <span>STARLUX JX312 · A321neo</span>
+          </div>
+          <div class="flight-card-body">
+            <div class="flight-times">
+              <div class="flight-port">
+                <strong>17:00</strong>
+                <span>臺中國際機場 RMQ T2</span>
+              </div>
+              <div class="flight-line">
+                <span>1 小時 30 分</span>
+              </div>
+              <div class="flight-port" style="text-align: right;">
+                <strong>19:30</strong>
+                <span>那霸機場 OKA 國際線</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="flight-card return">
+          <div class="flight-card-top">
+            <span>Return · 回程 2026/12/24 (四)</span>
+            <span>STARLUX JX303 · A321neo</span>
+          </div>
+          <div class="flight-card-body">
+            <div class="flight-times">
+              <div class="flight-port">
+                <strong>18:50</strong>
+                <span>那霸機場 OKA 國際線</span>
+              </div>
+              <div class="flight-line">
+                <span>1 小時 50 分</span>
+              </div>
+              <div class="flight-port" style="text-align: right;">
+                <strong>19:40</strong>
+                <span>臺中國際機場 RMQ T2</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 住宿卡片列表 -->
+      <div id="stays-grid" class="stay-grid"></div>
+    </section>
+
+    <!-- =====================================
+         SECTION 3: 行李清單（純閱讀分類陳列）
+    ====================================== -->
+    <section id="packing" class="reveal">
+      <div class="sec-header">
+        <div>
+          <div class="sec-kicker">03 · Packing Archive</div>
+          <h2 class="sec-title">Packing</h2>
+        </div>
+        <span class="sec-title-zh">冬日自駕行李準備清單</span>
+      </div>
+
+      <div class="packing-grid">
+        <article class="pack-card">
+          <div class="pack-card-header">
+            <h3>1. 證件與隨身重要物品</h3>
+            <span class="pack-badge">Documents</span>
+          </div>
+          <ul class="pack-list">
+            <li>護照正本（務必隨身攜帶並確認效期）</li>
+            <li>台灣駕照正本 ＋ 駕照日文譯本（自駕取車必備）</li>
+            <li>Visit Japan Web 入境／海關審查 QR Code 截圖</li>
+            <li>電子機票行程單、住宿確認單、租車預約信與景點門票 QR Code（美麗海水族館／套票）</li>
+            <li>日幣現金（建議約台幣 7,000–10,000 等值，部分小店僅收現金）</li>
+            <li>海外回饋信用卡</li>
+          </ul>
+        </article>
+
+        <article class="pack-card">
+          <div class="pack-card-header">
+            <h3>2. 3C 電子與自駕配件</h3>
+            <span class="pack-badge">Tech &amp; Drive</span>
+          </div>
+          <ul class="pack-list">
+            <li>手機與隨身行動電源（不可託運，每人限帶 2 顆且須標示清楚 Wh 容量）</li>
+            <li>充電線與多孔 USB 充電器（日本電壓 100V 雙平腳與台灣相同；三孔插頭需帶 3 轉 2 轉接頭）</li>
+            <li>日本漫遊或上網 SIM / eSIM 卡</li>
+            <li>車用出風口手機架 ＋ 車充頭（點菸器轉 USB）</li>
+          </ul>
+        </article>
+
+        <article class="pack-card">
+          <div class="pack-card-header">
+            <h3>3. 衣物與防風保暖裝備</h3>
+            <span class="pack-badge">Wardrobe · 8D7N</span>
+          </div>
+          <ul class="pack-list">
+            <li>防風保暖外套或輕羽絨外套（海邊夜間點燈與美國村煙火抗風必備）</li>
+            <li>長袖上衣、薄針織衫或發熱衣（約 5–7 件，包棟民宿若有洗衣機可酌減）</li>
+            <li>長褲與休閒褲（約 3–4 件）</li>
+            <li>貼身內衣褲、襪子（7–8 套）與睡衣</li>
+            <li>好走防滑的運動鞋或休閒鞋（適合城跡石階與海岸步道）</li>
+            <li>圍巾、毛帽與太陽眼鏡（白天自駕與海邊防風防眩光）</li>
+          </ul>
+        </article>
+
+        <article class="pack-card">
+          <div class="pack-card-header">
+            <h3>4. 個人衛生、藥品與雜項</h3>
+            <span class="pack-badge">Essentials</span>
+          </div>
+          <ul class="pack-list">
+            <li>個人常備藥品（感冒藥、腸胃藥、止痛藥、暈車藥／暈船藥）</li>
+            <li>個人保養品、高保濕護唇膏與護手霜</li>
+            <li>牙刷、牙膏與洗面乳（響應環保部分旅宿不主動提供）</li>
+            <li>折疊雨傘或輕便雨衣（海島冬季偶有短暫陣雨）</li>
+            <li>衣物壓縮袋或備用摺疊軟包</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">home — OKINAWA 2026</div>
+      <div class="footer-meta">Dec 17 – 24, 2026 · A Slow Coastal Journal</div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast">已複製地址</div>
+
+  <script>
+    // 完整 8 日行程資料（含沖繩 SVG 地理座標 x, y、時間區間、中英文名稱與簡意賅要介紹）
+    const TRIP_DATA = [
+      {
+        day: 1,
+        tabLabel: '第 1 天',
+        dateShort: '12/17',
+        weekday: '12/17 星期四',
+        theme: '抵達那霸 · 南國夜色初見',
+        spots: [
+          {
+            id: 'd1-1',
+            time: '19:30–20:30',
+            zh: '那霸機場',
+            en: 'Naha Airport',
+            desc: '抵達南國玄關，完成入境與行李提領，迎接十二月微涼海風。',
+            query: '那覇空港 Okinawa',
+            x: 158, y: 348
+          },
+          {
+            id: 'd1-2',
+            time: '20:40–21:30',
+            zh: 'Rozzz Stay 旭橋站前',
+            en: 'Rozzz Stay Naha Asahibashi Ekimae',
+            desc: '鄰近單軌旭橋站的現代設計旅宿，卸下行囊為明日北上自駕養精蓄銳。',
+            query: 'Rozzz Stay Naha Asahibashi Ekimae 沖縄県那覇市東町9-14',
+            x: 168, y: 340
+          }
+        ]
+      },
+      {
+        day: 2,
+        tabLabel: '第 2 天',
+        dateShort: '12/18',
+        weekday: '12/18 星期五',
+        theme: '西海岸設計選物與懸崖光影',
+        spots: [
+          {
+            id: 'd2-1',
+            time: '08:33–09:15',
+            zh: 'Orix Car Share 新都心',
+            en: 'Orix Car Share Nahashintoshin',
+            desc: '於那霸新都心辦理兩台車取車手續，正式開啟八人海岸自駕旅程。',
+            query: 'Orix Car Share 那覇新都心センタービル Okinawa',
+            x: 182, y: 328
+          },
+          {
+            id: 'd2-2',
+            time: '09:25–09:55',
+            zh: 'Haruchii 肉捲飯糰',
+            en: 'Haruchii Onigiri',
+            desc: '新都心巷弄人氣手作早餐，現煎炙燒肉捲包裹溫熱米飯，開啟晨間味蕾。',
+            query: 'Haruchii 沖縄 那覇',
+            x: 186, y: 322
+          },
+          {
+            id: 'd2-3',
+            time: '10:03–10:35',
+            zh: 'hoppepan 浦添麵包店',
+            en: 'Hoppepan Bakery',
+            desc: '隱身住宅區的日式手作麵包坊，剛出爐的鹽麵包與歐式烘焙香氣迷人（只收現金）。',
+            query: 'hoppepan 沖縄県浦添市',
+            x: 194, y: 306
+          },
+          {
+            id: 'd2-4',
+            time: '10:45–13:45',
+            zh: 'PARCO CITY 浦添西海岸',
+            en: 'SAN-A Urasoe West Coast PARCO CITY',
+            desc: '座落於西海岸線的大型海景商場，集結沖繩在地選物與面向大海的美食街。',
+            query: 'SAN-A 浦添西海岸 PARCO CITY Okinawa',
+            x: 185, y: 298
+          },
+          {
+            id: 'd2-5',
+            time: '13:53–15:25',
+            zh: '港川外人住宅',
+            en: 'Minatogawa Stateside Town',
+            desc: '昔日美軍眷舍改建的純白平房聚落，穿梭於獨立咖啡館、可麗露與雜貨選物之間。',
+            query: '港川ステイツサイドタウン 浦添 Okinawa',
+            x: 198, y: 290
+          },
+          {
+            id: 'd2-6',
+            time: '15:41–16:40',
+            zh: '普天滿宮',
+            en: 'Futenmagu Shrine',
+            desc: '琉球八社之一，正殿後方隱匿著神聖鐘乳石洞穴，感受靜謐古社靈氣（16:30 洞穴截止）。',
+            query: '普天満宮 沖縄県宜野湾市',
+            x: 224, y: 274
+          },
+          {
+            id: 'd2-7',
+            time: '16:58–18:00',
+            zh: 'A&W 牧港店',
+            en: 'A&W Makiminato',
+            desc: '充滿美式復古霓虹情懷的沖繩經典漢堡店，推薦搭配冰涼麥根沙士（可彈性改北谷分店）。',
+            query: 'A&W 牧港店 Okinawa',
+            x: 204, y: 282
+          },
+          {
+            id: 'd2-8',
+            time: '18:41–19:45',
+            zh: '星野集團 BANTA CAFE',
+            en: 'Hoshino Resorts BANTA CAFE',
+            desc: '讀谷村懸崖海景咖啡廳，冬季限定「Illumi Banta」夜間點燈將珊瑚礁海岸化為光影劇場。',
+            query: '星野リゾート バンタカフェ 読谷村 Okinawa',
+            x: 222, y: 220
+          },
+          {
+            id: 'd2-9',
+            time: '20:25–21:00',
+            zh: 'Lawson 宇流麻與那城照間店',
+            en: 'Lawson Uruma Yonashiro Teruma',
+            desc: '前往中部海濱住宿前的夜間補給站，採買宵夜與隔日晨間飲品。',
+            query: 'ローソン うるま与那城照間店 Okinawa',
+            x: 320, y: 254
+          }
+        ]
+      },
+      {
+        day: 3,
+        tabLabel: '第 3 天',
+        dateShort: '12/19',
+        weekday: '12/19 星期六',
+        theme: '恩納翡翠海岸、陶藝村與冬夜花火',
+        spots: [
+          {
+            id: 'd3-1',
+            time: '09:29–11:00',
+            zh: '部瀨名海中公園',
+            en: 'Busena Marine Park',
+            desc: '搭乘鯨魚造型玻璃底船或步入海中展望塔，近距離凝視熱帶珊瑚礁與魚群悠游。',
+            query: 'ブセナ海中公園 Okinawa',
+            x: 356, y: 144
+          },
+          {
+            id: 'd3-2',
+            time: '11:13–11:50',
+            zh: '御菓子御殿 恩納店',
+            en: 'Okashigoten Onna Branch',
+            desc: '面向恩納翡翠海灣的琉球城堡建築，品嚐現烤紅芋塔並遠眺無垠海景。',
+            query: '御菓子御殿 恩納店 Okinawa',
+            x: 312, y: 174
+          },
+          {
+            id: 'd3-3',
+            time: '12:00–13:00',
+            zh: '萬座毛',
+            en: 'Cape Manzamo',
+            desc: '矗立於東中國海的象鼻形隆起珊瑚礁斷崖，漫步草原步道飽覽壯闊海天一色。',
+            query: '万座毛 沖縄県恩納村',
+            x: 296, y: 184
+          },
+          {
+            id: 'd3-4',
+            time: '13:19–14:20',
+            zh: '恩納之驛休息站',
+            en: 'Onna no Eki Nakayukui Market',
+            desc: '匯集恩納農家直送蔬果、海葡萄丼飯與鮮果刨冰的在地風味市集。',
+            query: 'おんなの駅 なかゆくい市場 Okinawa',
+            x: 274, y: 204
+          },
+          {
+            id: 'd3-5',
+            time: '14:32–15:30',
+            zh: '讀谷村 雅器睦之里',
+            en: 'Yachimun no Sato',
+            desc: '紅瓦登窯與綠蔭交織的陶藝村落，拜訪職人工作室挑選溫潤手作琉球陶器。',
+            query: 'やちむんの里 読谷村 Okinawa',
+            x: 256, y: 218
+          },
+          {
+            id: 'd3-6',
+            time: '15:39–16:40',
+            zh: '座喜味城跡',
+            en: 'Zakimi Castle Ruins',
+            desc: '世界遺產琉球王國古城跡，優雅弧形石牆與松林相映，登高俯瞰殘波岬海岸線。',
+            query: '座喜味城跡 Okinawa',
+            x: 244, y: 224
+          },
+          {
+            id: 'd3-7',
+            time: '17:06–18:05',
+            zh: '北谷日落步道',
+            en: 'Chatan Sunset Beach',
+            desc: '沿著美濱西海岸堤防散步，在海風與橘紅晚霞中等待夜幕降臨。',
+            query: '北谷公園サンセットビーチ Okinawa',
+            x: 226, y: 264
+          },
+          {
+            id: 'd3-8',
+            time: '18:09–20:15',
+            zh: '美國村煙火觀賞點',
+            en: 'American Village Fireworks',
+            desc: '異國色彩濃厚的海濱街區，週六晚間 20:00 欣賞冬夜海面上綻放的璀璨花火。',
+            query: '美浜アメリカンビレッジ Okinawa',
+            x: 230, y: 260
+          },
+          {
+            id: 'd3-9',
+            time: '21:22–22:00',
+            zh: 'つなぐ Terrace MOTOBU',
+            en: 'Tsunagu Terrace Motobu',
+            desc: '抵達本部町包棟別墅，展開連續三晚的山海慢活度假時光。',
+            query: 'つなぐ Terrace MOTOBU 沖縄県国頭郡本部町東122-25',
+            x: 332, y: 108
+          }
+        ]
+      },
+      {
+        day: 4,
+        tabLabel: '第 4 天',
+        dateShort: '12/20',
+        weekday: '12/20 星期日',
+        theme: '北部古城遺跡、百年古家與名護微醺',
+        spots: [
+          {
+            id: 'd4-1',
+            time: '08:42–10:15',
+            zh: '今歸仁城跡',
+            en: 'Nakijin Castle Ruins',
+            desc: '蜿蜒於山脊之上的世界遺產古城牆，清晨時分人煙稀少，盡享古琉球王國的蒼茫詩意。',
+            query: '今帰仁城跡 Okinawa',
+            x: 334, y: 94
+          },
+          {
+            id: 'd4-2',
+            time: '10:33–12:15',
+            zh: '百年古家 大家',
+            en: 'Ufuya',
+            desc: '隱身山谷林間的百年琉球古民家，在潺潺流水庭園旁品嚐頂級沖繩阿古豬料理（建議提前預約）。',
+            query: '百年古家 大家 うふやー Okinawa',
+            x: 358, y: 112
+          },
+          {
+            id: 'd4-3',
+            time: '12:44–14:15',
+            zh: 'Orion 啤酒名護工廠',
+            en: 'Orion Happy Park',
+            desc: '探訪沖繩代表性啤酒的釀造工藝，導覽後暢飲工廠直送的冰涼鮮釀生啤（需官網事前預約）。',
+            query: 'オリオンハッピーパーク 名護 Okinawa',
+            x: 382, y: 120
+          },
+          {
+            id: 'd4-4',
+            time: '14:19–15:50',
+            zh: '名護城公園',
+            en: 'Nago Central Park',
+            desc: '俯瞰名護灣的綠意丘陵公園，沿著林間步道呼吸山海交會的清新空氣。',
+            query: '名護中央公園 Okinawa',
+            x: 376, y: 124
+          },
+          {
+            id: 'd4-5',
+            time: '16:03–17:00',
+            zh: '21世紀之森公園',
+            en: '21st Century Forest Park',
+            desc: '緊鄰白沙海灘的開闊海濱綠地，適合午後悠閒散步吹風。',
+            query: '21世紀の森公園 名護 Okinawa',
+            x: 368, y: 128
+          },
+          {
+            id: 'd4-6',
+            time: '17:07–18:05',
+            zh: '星巴克 名護21世紀之森公園店',
+            en: 'Starbucks Nago Akemio Terrace',
+            desc: '結合沖繩琉球石灰岩與木質設計的特色門市，點杯咖啡靜賞黃昏海色。',
+            query: 'スターバックス コーヒー 名護21世紀の森公園あけみおてらす店 Okinawa',
+            x: 365, y: 130
+          }
+        ]
+      },
+      {
+        day: 5,
+        tabLabel: '第 5 天',
+        dateShort: '12/21',
+        weekday: '12/21 星期一',
+        theme: '黑潮巨鯨、古宇利藍與海風市集',
+        spots: [
+          {
+            id: 'd5-1',
+            time: '08:20–12:00',
+            zh: '沖繩美麗海水族館',
+            en: 'Okinawa Churaumi Aquarium',
+            desc: '趁開館直奔「黑潮之海」巨型水槽，觀賞鯨鯊與鬼蝠魟優雅巡游，並欣賞 10:30 海豚劇場。',
+            query: '沖縄美ら海水族館 Okinawa',
+            x: 312, y: 106
+          },
+          {
+            id: 'd5-2',
+            time: '12:29–12:50',
+            zh: '古宇利大橋 南端觀景台',
+            en: 'Kouri Bridge South Observatory',
+            desc: '跨越翡翠綠海洋的筆直長橋，在此駐足捕捉通往戀之島的絕美海景。',
+            query: '古宇利大橋 南詰展望所 Okinawa',
+            x: 360, y: 90
+          },
+          {
+            id: 'd5-3',
+            time: '12:53–13:50',
+            zh: '古宇利蝦蝦飯',
+            en: 'KOURI SHRIMP',
+            desc: '古宇利島經典人氣餐車美食，香濃蒜香奶油大蝦搭配無敵海景露台。',
+            query: 'KOURI SHRIMP 古宇利島 Okinawa',
+            x: 363, y: 82
+          },
+          {
+            id: 'd5-4',
+            time: '13:56–15:00',
+            zh: '古宇利海洋塔',
+            en: 'Kouri Ocean Tower',
+            desc: '搭乘自動無人導覽車穿越亞熱帶花園，登上純白展望塔將古宇利藍盡收眼底。',
+            query: '古宇利オーシャンタワー Okinawa',
+            x: 366, y: 78
+          },
+          {
+            id: 'd5-5',
+            time: '15:29–16:30',
+            zh: 'Hanasaki Marche',
+            en: 'Hanasaki Marche',
+            desc: '座落本部町山海之間的開放式海風商場，集結沖繩工藝選物與在地輕食。',
+            query: 'オキナワ ハナサキマルシェ Okinawa',
+            x: 316, y: 112
+          },
+          {
+            id: 'd5-6',
+            time: '16:30–17:40',
+            zh: '星巴克 沖繩本部町店',
+            en: 'Starbucks Okinawa Motobu',
+            desc: '緊鄰 Hanasaki Marche 的海景二樓露台，靜候 17:40 冬日夕陽沉入伊江島海平線。',
+            query: 'スターバックス コーヒー 沖縄本部町店 Okinawa',
+            x: 318, y: 114
+          }
+        ]
+      },
+      {
+        day: 6,
+        tabLabel: '第 6 天',
+        dateShort: '12/22',
+        weekday: '12/22 星期二',
+        theme: '地中海露台、漁港海味與那霸夜色',
+        spots: [
+          {
+            id: 'd6-1',
+            time: '10:13–10:45',
+            zh: '瀨長島',
+            en: 'Senaga Island',
+            desc: '特色為純白地中海風建築，有「沖繩小希臘」之稱的海風露台，並可以近距離看飛機起降。',
+            query: '瀬長島ウミカジテラス Okinawa',
+            x: 152, y: 358
+          },
+          {
+            id: 'd6-2',
+            time: '10:47–11:50',
+            zh: '幸福鬆餅 瀨長島店',
+            en: 'A Happy Pancake Okinawa',
+            desc: '位於海風露台第 32 號店舖，主打現點現做的無泡打粉舒芙蕾厚鬆餅，並坐擁無遮蔽海景視野。',
+            query: '幸せのパンケーキ ウミカジテラス沖縄店',
+            x: 154, y: 360
+          },
+          {
+            id: 'd6-3',
+            time: '11:57–15:00',
+            zh: '沖繩 ASHIBINAA Outlet',
+            en: 'Okinawa Outlet Mall Ashibinaa',
+            desc: '匯集超過百間國際與日系品牌的開放式購物村，享受南下返程前的採購時光。',
+            query: '沖縄アウトレットモール あしびなー',
+            x: 158, y: 368
+          },
+          {
+            id: 'd6-4',
+            time: '15:21–16:20',
+            zh: '漁師食堂 大奔舞 / 泊港漁市場',
+            en: 'Tomari Iyumachi',
+            desc: '走進那霸在地魚市場，大啖當日現撈生魚片海鮮丼與炭烤海味（多數攤位 17:00 收攤）。',
+            query: '泊いゆまち 沖縄',
+            x: 170, y: 332
+          },
+          {
+            id: 'd6-5',
+            time: '16:26–17:55',
+            zh: 'Sports Depo 天久旗艦店',
+            en: 'Sports Depo Ameku Flagship Store',
+            desc: '那霸新都心大型戶外運動用品旗艦店，一站式添購露營與運動裝備。',
+            query: 'スポーツデポ フラッグシップストア天久店 Okinawa',
+            x: 178, y: 326
+          },
+          {
+            id: 'd6-6',
+            time: '18:08–18:50',
+            zh: 'Orix Car Share 新都心還車',
+            en: 'Orix Car Share Nahashintoshin',
+            desc: '加滿油後準時辦理還車手續，圓滿結束五日雙車自駕行程。',
+            query: 'Orix Car Share 那覇新都心センタービル Okinawa',
+            x: 182, y: 328
+          },
+          {
+            id: 'd6-7',
+            time: '18:59–20:00',
+            zh: '松尾2號城市海洋飯店',
+            en: 'Hotel Urbansea 2 Matsuo',
+            desc: '步行即可抵達國際通與牧志市場的精品設計旅宿，展開最後兩晚市區漫步。',
+            query: 'Hotel Urbansea 2 Matsuo 沖縄県那覇市松尾2-8-45',
+            x: 175, y: 342
+          },
+          {
+            id: 'd6-8',
+            time: '20:03–21:30',
+            zh: '國際通',
+            en: 'Kokusai Dori',
+            desc: '那霸最熱鬧的夜色大道，在琉球料理居酒屋與選物店之間感受海島夜晚活力。',
+            query: '国際通り 那覇 Okinawa',
+            x: 177, y: 340
+          }
+        ]
+      },
+      {
+        day: 7,
+        tabLabel: '第 7 天',
+        dateShort: '12/23',
+        weekday: '12/23 星期三',
+        theme: '首里王城古蹟與壺屋陶藝老街',
+        spots: [
+          {
+            id: 'd7-1',
+            time: '08:44–09:05',
+            zh: '圓鑑池',
+            en: 'Enkanchi Pond',
+            desc: '首里城畔的寧靜古池，拱橋倒映著弁財天堂與蒼翠古木，晨間散步格外清幽。',
+            query: '円鑑池 首里 Okinawa',
+            x: 196, y: 336
+          },
+          {
+            id: 'd7-2',
+            time: '09:08–09:20',
+            zh: '守禮門',
+            en: 'Shureimon',
+            desc: '象徵琉球王國「守禮之邦」精神的朱紅牌樓，是造訪首里不可錯過的經典地標。',
+            query: '守礼門 首里城 Okinawa',
+            x: 198, y: 337
+          },
+          {
+            id: 'd7-3',
+            time: '09:24–11:25',
+            zh: '首里城公園',
+            en: 'Shuri Castle Park',
+            desc: '見證琉球王國四百餘年歷史的世界遺產王城，登高遠眺那霸市區與遠方海景。',
+            query: '首里城公園 Okinawa',
+            x: 201, y: 338
+          },
+          {
+            id: 'd7-4',
+            time: '11:33–12:30',
+            zh: '西來院（達磨寺）',
+            en: 'Sairai-in (Daruma Temple)',
+            desc: '隱身首里靜謐巷弄的古剎，供奉祈求良緣與平安的可愛達磨不倒翁。',
+            query: '西来院 達磨寺 首里 Okinawa',
+            x: 195, y: 342
+          },
+          {
+            id: 'd7-5',
+            time: '12:36–13:40',
+            zh: '咖哩遊戲（首里周邊）',
+            en: 'Curry no Yuenchi',
+            desc: '首里城下深受在地人喜愛的特色香料咖哩小店，為午後步行補充能量。',
+            query: 'カレーの遊園地 首里 Okinawa',
+            x: 192, y: 343
+          },
+          {
+            id: 'd7-6',
+            time: '13:55–15:55',
+            zh: '壺屋 Yachimun 通',
+            en: 'Tsuboya Yachimun Street',
+            desc: '鋪滿琉球石灰岩的百年陶藝老街，紅瓦古民家與陶器工坊林立，充滿人文溫度。',
+            query: '壺屋やちむん通り Okinawa',
+            x: 180, y: 344
+          },
+          {
+            id: 'd7-7',
+            time: '16:01–17:00',
+            zh: '豬肉蛋飯糰本店 牧志市場店',
+            en: 'Pork Tamago Onigiri',
+            desc: '藏身市場巷弄的沖繩靈魂美食，現炸島豆腐與厚切午餐肉夾入溫熱海苔飯糰。',
+            query: 'ポーたま 牧志市場店 Okinawa',
+            x: 177, y: 342
+          },
+          {
+            id: 'd7-8',
+            time: '17:06–18:10',
+            zh: '那霸國際通商店街',
+            en: 'Naha Kokusai Dori',
+            desc: '穿梭平和通與浮島通巷弄，發掘藏身老建築裡的沖繩咖啡與文創小店。',
+            query: '那覇国際通り商店街 Okinawa',
+            x: 175, y: 340
+          }
+        ]
+      },
+      {
+        day: 8,
+        tabLabel: '第 8 天',
+        dateShort: '12/24',
+        weekday: '12/24 星期四',
+        theme: '牧志早市、懸崖神社與海島歸途',
+        spots: [
+          {
+            id: 'd8-1',
+            time: '09:02–10:10',
+            zh: '那霸市第一牧志公設市場',
+            en: 'Makishi Public Market',
+            desc: '被譽為「沖繩人的廚房」，在熱絡叫賣聲中感受最道地的海島日常氣息。',
+            query: '第一牧志公設市場 Okinawa',
+            x: 177, y: 343
+          },
+          {
+            id: 'd8-2',
+            time: '10:18–11:20',
+            zh: '甘味處 萬丸 那霸泉崎店',
+            en: 'Kanmidokoro Manmaru',
+            desc: '溫馨雅緻的日式和菓子與茶飲小店，點份現烤糰子享受悠閒晨茶時光。',
+            query: '甘味処 万丸 那覇泉崎店 Okinawa',
+            x: 169, y: 342
+          },
+          {
+            id: 'd8-3',
+            time: '11:31–12:30',
+            zh: '福州園',
+            en: 'Fukushuen Garden',
+            desc: '融合江南園林亭台水榭與琉球風土的古典庭園，曲徑通幽適合拍照留念。',
+            query: '福州園 那覇 Okinawa',
+            x: 166, y: 338
+          },
+          {
+            id: 'd8-4',
+            time: '12:41–13:40',
+            zh: '波上宮',
+            en: 'Naminoue Shrine',
+            desc: '矗立於珊瑚礁懸崖之上的臨海神社，俯瞰波之上海灘，為旅程祈求一路順風。',
+            query: '波上宮 那覇 Okinawa',
+            x: 162, y: 335
+          },
+          {
+            id: 'd8-5',
+            time: '13:43–14:50',
+            zh: 'Maruya 食堂',
+            en: 'Maruya Shokudo',
+            desc: '若狹海濱一帶樸實親切的沖繩家庭食堂，品嚐充滿人情味的道地沖繩麵與定食。',
+            query: 'まるや食堂 那覇 若狭 Okinawa',
+            x: 164, y: 334
+          },
+          {
+            id: 'd8-6',
+            time: '15:19–18:50',
+            zh: '那霸機場',
+            en: 'Naha Airport',
+            desc: '搭乘計程車前往機場辦理報到與免稅採購，搭乘 18:50 星宇 JX303 帶著滿滿回憶返抵台中。',
+            query: '那覇空港 国際線旅客ターミナル Okinawa',
+            x: 158, y: 348
+          }
+        ]
+      }
+    ];
+
+    // 四段住宿資訊
+    const STAYS_DATA = [
+      {
+        dates: '12/17–12/18 · 1 晚',
+        title: 'Rozzz Stay Naha Asahibashi Ekimae',
+        sub: 'ロズステイ那覇旭橋駅前（前身為天空生活飯店旭橋站前）',
+        jpAddr: '〒900-0034 沖縄県那覇市東町9-14',
+        enAddr: '9-14 Higashimachi, Naha-shi, Okinawa 900-0034, Japan',
+        query: 'Rozzz Stay Naha Asahibashi Ekimae 沖縄県那覇市東町9-14'
+      },
+      {
+        dates: '12/18–12/19 · 1 晚',
+        title: '中部 / 宇流麻周邊住宿',
+        sub: '參考補給停靠：Lawson 宇流麻與那城照間店',
+        jpAddr: '〒904-2301 沖縄県うるま市与那城照間',
+        enAddr: 'Yonashiro Teruma, Uruma-shi, Okinawa 904-2301, Japan',
+        query: 'ローソン うるま与那城照間店 沖縄県うるま市与那城照間'
+      },
+      {
+        dates: '12/19–12/22 · 3 晚',
+        title: 'つなぐ Terrace MOTOBU',
+        sub: 'Tsunagu Terrace Motobu（本部町包棟別墅）',
+        jpAddr: '〒905-0211 沖縄県国頭郡本部町東122-25',
+        enAddr: '122-25 Higashi, Motobu-cho, Kunigami-gun, Okinawa 905-0211, Japan',
+        query: 'つなぐ Terrace MOTOBU 沖縄県国頭郡本部町東122-25'
+      },
+      {
+        dates: '12/22–12/24 · 2 晚',
+        title: '松尾2號城市海洋飯店',
+        sub: 'Hotel Urbansea 2 Matsuo（近國際通與牧志市場）',
+        jpAddr: '〒900-0013 沖縄県那覇市松尾2-8-45',
+        enAddr: '2-8-45 Matsuo, Naha-shi, Okinawa 900-0013, Japan',
+        query: 'Hotel Urbansea 2 Matsuo 沖縄県那覇市松尾2-8-45'
+      }
+    ];
+
+    let selectedDay = 'all'; // 'all' 或 1~8
+    let selectedSpotId = null;
+
+    // 地圖縮放與平移狀態
+    let mapScale = 1;
+    let mapPan = { x: 0, y: 0 };
+    let isDragging = false;
+    let dragStart = { x: 0, y: 0 };
+
+    function googleSearchUrl(query) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+
+    function googleDirectionsUrl(spots) {
+      if (!spots || spots.length === 0) return '#';
+      if (spots.length === 1) return googleSearchUrl(spots[0].query);
+      const origin = encodeURIComponent(spots[0].query);
+      const destination = encodeURIComponent(spots[spots.length - 1].query);
+      const waypoints = spots.slice(1, -1).map(s => encodeURIComponent(s.query)).join('|');
+      return `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${destination}${waypoints ? `&waypoints=${waypoints}` : ''}&travelmode=driving`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function copyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`已複製：${text}`);
+      } catch (e) {
+        showToast('請長按文字複製');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // 渲染去趣風格日期標籤列
+    function renderMapTabs() {
+      const container = document.getElementById('map-day-tabs');
+      const allTab = `<button type="button" class="map-day-tab ${selectedDay === 'all' ? 'active' : ''}" onclick="setDay('all')">總覽</button>`;
+      const dayTabs = TRIP_DATA.map(d => `
+        <button type="button" class="map-day-tab ${selectedDay === d.day ? 'active' : ''}" onclick="setDay(${d.day})">
+          ${d.tabLabel}
+        </button>
+      `).join('');
+      container.innerHTML = allTab + dayTabs;
+    }
+
+    // 更新地圖視口變換
+    function applyMapTransform() {
+      const vp = document.getElementById('map-viewport');
+      if (vp) {
+        vp.setAttribute('transform', `translate(${mapPan.x}, ${mapPan.y}) scale(${mapScale})`);
+      }
+    }
+
+    function zoomMap(delta) {
+      mapScale = Math.min(2.6, Math.max(0.85, +(mapScale + delta).toFixed(2)));
+      applyMapTransform();
+    }
+
+    // 根據當前選擇自動聚焦沖繩對應區域
+    function autoFocusMap(day) {
+      if (day === 'all') {
+        mapScale = 1;
+        mapPan = { x: 0, y: 0 };
+      } else if (day === 1 || day === 6 || day === 7 || day === 8) {
+        // 聚焦那霸與南部
+        mapScale = 1.65;
+        mapPan = { x: 20, y: -265 };
+      } else if (day === 2 || day === 3) {
+        // 聚焦中部西海岸（浦添～讀谷～恩納）
+        mapScale = 1.4;
+        mapPan = { x: -45, y: -125 };
+      } else if (day === 4 || day === 5) {
+        // 聚焦北部（本部、名護、古宇利）
+        mapScale = 1.55;
+        mapPan = { x: -230, y: 15 };
+      }
+      applyMapTransform();
+    }
+
+    // 渲染互動路線圖、標記與底部橫向景點卡片條
+    function renderRouteViewer() {
+      const routeLayer = document.getElementById('map-route-layer');
+      const pinsLayer = document.getElementById('map-pins-layer');
+      const stripEl = document.getElementById('map-strip');
+      const fullRouteBtn = document.getElementById('full-route-link');
+
+      let activeSpots = [];
+      if (selectedDay === 'all') {
+        // 總覽顯示各日代表樞紐點
+        TRIP_DATA.forEach(d => {
+          activeSpots.push({ ...d.spots[0], badge: `D${d.day}` });
+        });
+        fullRouteBtn.href = googleDirectionsUrl(activeSpots);
+        fullRouteBtn.querySelector('span').textContent = '開啟八日環島樞紐 Google Maps ↗';
+      } else {
+        const dayObj = TRIP_DATA.find(d => d.day === selectedDay);
+        activeSpots = dayObj.spots.map((s, i) => ({ ...s, badge: `${i + 1}` }));
+        fullRouteBtn.href = googleDirectionsUrl(activeSpots);
+        fullRouteBtn.querySelector('span').textContent = `開啟${dayObj.tabLabel}完整多點路線 ↗`;
+      }
+
+      // 繪製路線折線
+      const pointsStr = activeSpots.map(s => `${s.x},${s.y}`).join(' ');
+      routeLayer.innerHTML = `
+        <polyline points="${pointsStr}" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+        <polyline points="${pointsStr}" fill="none" stroke="#68ACB9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      `;
+
+      // 繪製編號大頭針標記
+      pinsLayer.innerHTML = activeSpots.map(s => {
+        const isSelected = s.id === selectedSpotId;
+        const fill = isSelected ? '#1C2B5E' : '#68ACB9';
+        const r = isSelected ? 10.5 : 8.5;
+        return `
+          <g style="cursor: pointer;" onclick="focusSpot('${s.id}')">
+            <circle cx="${s.x}" cy="${s.y}" r="${r}" fill="${fill}" stroke="#FFFFFF" stroke-width="2" />
+            <text x="${s.x}" y="${s.y + 3.2}" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700">${s.badge}</text>
+          </g>
+        `;
+      }).join('');
+
+      // 渲染底部橫向滑動景點條（仿截圖一底部）
+      if (selectedDay === 'all') {
+        stripEl.innerHTML = `
+          <div class="strip-day-badge">
+            <strong>8 Days</strong>
+            <span>12/17–12/24</span>
+          </div>
+          ${TRIP_DATA.map(d => `
+            <span class="strip-arrow">▸</span>
+            <button type="button" class="strip-spot-card" onclick="setDay(${d.day})">
+              <span class="strip-num">D${d.day}</span>
+              <span class="strip-name">${d.dateShort} ${d.spots[0].zh}</span>
+            </button>
+          `).join('')}
+        `;
+      } else {
+        const dayObj = TRIP_DATA.find(d => d.day === selectedDay);
+        stripEl.innerHTML = `
+          <div class="strip-day-badge">
+            <strong>${dayObj.tabLabel}</strong>
+            <span>${dayObj.weekday}</span>
+          </div>
+          ${activeSpots.map(s => `
+            <span class="strip-arrow">▸</span>
+            <button type="button" class="strip-spot-card ${s.id === selectedSpotId ? 'active' : ''}" onclick="focusSpot('${s.id}')">
+              <span class="strip-num">${s.badge}</span>
+              <span class="strip-name">${s.zh}</span>
+            </button>
+          `).join('')}
+        `;
+      }
+    }
+
+    // 渲染極簡雙欄垂直時間軸（嚴格參照截圖二）
+    function renderTimeline() {
+      const wrapper = document.getElementById('timeline-wrapper');
+      const daysToShow = selectedDay === 'all'
+        ? TRIP_DATA
+        : TRIP_DATA.filter(d => d.day === selectedDay);
+
+      wrapper.innerHTML = daysToShow.map(d => `
+        <div class="day-section-block">
+          <div class="day-banner">
+            <div class="day-banner-left">
+              <span class="day-banner-num">Day 0${d.day}</span>
+              <span class="day-banner-date">${d.weekday}</span>
+            </div>
+            <span class="day-banner-theme">${d.theme}</span>
+          </div>
+
+          <div class="timeline-container">
+            ${d.spots.map(s => `
+              <article id="spot-${s.id}" class="tl-item ${s.id === selectedSpotId ? 'highlighted' : ''}">
+                <div class="tl-time">${s.time}</div>
+                <div class="tl-axis">
+                  <span class="tl-dot"></span>
+                </div>
+                <div class="tl-content">
+                  <div class="tl-head">
+                    <div class="tl-titles">
+                      <h3 class="tl-name-zh">${s.zh}</h3>
+                      <span class="tl-name-en">${s.en}</span>
+                    </div>
+                    <a class="tl-map-pill" href="${googleSearchUrl(s.query)}" target="_blank" rel="noopener noreferrer">MAP</a>
+                  </div>
+                  <p class="tl-desc">${s.desc}</p>
+                  <hr class="tl-divider" />
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setDay(day) {
+      selectedDay = day;
+      selectedSpotId = null;
+      renderMapTabs();
+      autoFocusMap(day);
+      renderRouteViewer();
+      renderTimeline();
+    }
+
+    // 點擊地圖標記或底部卡片，平滑捲動至對應時間軸項目並高亮
+    function focusSpot(spotId) {
+      selectedSpotId = spotId;
+      renderRouteViewer();
+      renderTimeline();
+      const targetEl = document.getElementById(`spot-${spotId}`);
+      if (targetEl) {
+        const y = targetEl.getBoundingClientRect().top + window.scrollY - 96;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+
+    // 渲染住宿清單
+    function renderStays() {
+      const grid = document.getElementById('stays-grid');
+      grid.innerHTML = STAYS_DATA.map(st => `
+        <article class="stay-card">
+          <div>
+            <span class="stay-tag">${st.dates}</span>
+            <h3 class="stay-title">${st.title}</h3>
+            <p class="stay-sub">${st.sub}</p>
+            <div class="stay-addrs">
+              <div>日文：${st.jpAddr}</div>
+              <div style="margin-top: 2px; color: var(--text-muted);">英文：${st.enAddr}</div>
+            </div>
+          </div>
+          <div class="stay-actions">
+            <button type="button" class="btn-copy" onclick="copyText('${st.jpAddr}')">複製日文地址</button>
+            <button type="button" class="btn-copy" onclick="copyText('${st.enAddr}')">複製英文地址</button>
+            <a class="tl-map-pill" href="${googleSearchUrl(st.query)}" target="_blank" rel="noopener noreferrer">MAP</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 地圖拖曳互動初始化
+    function initMapDrag() {
+      const wrap = document.getElementById('map-canvas-wrap');
+      if (!wrap) return;
+
+      const startDrag = (clientX, clientY) => {
+        isDragging = true;
+        dragStart = { x: clientX - mapPan.x, y: clientY - mapPan.y };
+      };
+
+      const moveDrag = (clientX, clientY) => {
+        if (!isDragging) return;
+        mapPan = { x: clientX - dragStart.x, y: clientY - dragStart.y };
+        applyMapTransform();
+      };
+
+      const endDrag = () => {
+        isDragging = false;
+      };
+
+      wrap.addEventListener('mousedown', e => {
+        if (e.target.closest('button, a')) return;
+        startDrag(e.clientX, e.clientY);
+      });
+      window.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
+      window.addEventListener('mouseup', endDrag);
+
+      wrap.addEventListener('touchstart', e => {
+        if (e.target.closest('button, a')) return;
+        if (e.touches.length === 1) {
+          startDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      wrap.addEventListener('touchmove', e => {
+        if (isDragging && e.touches.length === 1) {
+          moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      wrap.addEventListener('touchend', endDrag);
+    }
+
+    // 滾動微動畫觀察器
+    function initRevealObserver() {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      }, { threshold: 0.08 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMapTabs();
+      renderRouteViewer();
+      renderTimeline();
+      renderStays();
+      initMapDrag();
+      initRevealObserver();
+    });
+  </script>
+</body>
+</html>

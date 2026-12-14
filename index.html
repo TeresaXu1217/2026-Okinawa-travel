@@ -966,7 +966,54 @@
     .stay-actions {
       margin-top: 14px;
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
+    }
+
+    .stay-checkin-row {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--teal-08);
+      border: 1px solid var(--teal-16);
+    }
+
+    .stay-ci-col span {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .stay-ci-col strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-navy);
+    }
+
+    .btn-booking {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--accent-navy);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 5px 13px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-booking:hover {
+      background-color: #2c4187;
     }
 
     .btn-copy {
@@ -1211,28 +1258,35 @@
               <rect width="640" height="420" fill="url(#sea-grid)" />
 
               <g id="map-viewport">
-                <!-- 沖繩本島輪廓 -->
-                <path d="M 162,382 L 152,368 L 156,352 L 166,340 L 176,322 L 185,305 L 195,288 L 210,274 L 222,258 L 235,244 L 230,232 L 218,224 L 228,214 L 252,216 L 274,205 L 298,186 L 322,166 L 348,148 L 365,134 L 352,124 L 326,126 L 306,118 L 310,104 L 332,96 L 362,92 L 392,76 L 428,54 L 465,30 L 495,18 L 515,28 L 492,54 L 462,82 L 430,108 L 398,136 L 374,162 L 348,188 L 322,212 L 298,232 L 314,244 L 334,254 L 326,264 L 298,256 L 274,264 L 258,284 L 246,304 L 232,324 L 218,348 L 198,372 L 178,386 Z"
-                      fill="#F7F6F2" stroke="#B8CFD4" stroke-width="1.8" stroke-linejoin="round" />
-                <ellipse cx="364" cy="80" rx="11" ry="8" fill="#F7F6F2" stroke="#B8CFD4" stroke-width="1.5" />
-                <circle cx="152" cy="358" r="5" fill="#F7F6F2" stroke="#B8CFD4" stroke-width="1.5" />
-                <ellipse cx="276" cy="96" rx="14" ry="6" fill="#F7F6F2" stroke="#B8CFD4" stroke-width="1.5" />
+                <!-- 參考 Wikimedia Map of Okinawa Island 02 簡化繪製的沖繩本島輪廓與主要離島 -->
+                <path d="M 526,18 L 534,26 L 524,42 L 504,58 L 484,74 L 468,94 L 452,110 L 434,126 L 414,138 L 392,148 L 372,162 L 352,178 L 332,194 L 312,212 L 296,226 L 308,236 L 324,234 L 332,242 L 318,248 L 302,246 L 288,256 L 284,268 L 294,274 L 286,282 L 268,278 L 254,290 L 242,308 L 228,326 L 214,344 L 204,362 L 192,378 L 174,386 L 160,378 L 154,364 L 158,348 L 168,334 L 178,318 L 188,302 L 198,286 L 212,272 L 224,258 L 236,244 L 224,232 L 212,222 L 224,212 L 248,214 L 270,204 L 294,186 L 318,168 L 344,150 L 368,136 L 354,126 L 326,128 L 302,118 L 304,104 L 324,96 L 348,98 L 368,92 L 394,80 L 424,62 L 456,42 L 492,24 Z"
+                      fill="#F7F6F2" stroke="#9DBBC2" stroke-width="1.8" stroke-linejoin="round" />
+                <!-- 勝連半島與平安座島・宮城島・伊計島・濱比嘉島（與勝連城跡動線呼應） -->
+                <path d="M 326,238 L 342,232 L 354,226 L 366,220 L 368,226 L 354,234 L 338,244 Z"
+                      fill="#F7F6F2" stroke="#9DBBC2" stroke-width="1.3" stroke-linejoin="round" />
+                <ellipse cx="336" cy="252" rx="6" ry="4" fill="#F7F6F2" stroke="#9DBBC2" stroke-width="1.3" />
+                <!-- 古宇利島・屋我地島・瀨底島・伊江島・瀨長島 -->
+                <circle cx="364" cy="82" r="6.5" fill="#F7F6F2" stroke="#9DBBC2" stroke-width="1.4" />
+                <ellipse cx="354" cy="92" rx="9" ry="5" fill="#F7F6F2" stroke="#9DBBC2" stroke-width="1.3" />
+                <ellipse cx="297" cy="115" rx="4.5" ry="6.5" fill="#F7F6F2" stroke="#9DBBC2" stroke-width="1.3" />
+                <ellipse cx="272" cy="95" rx="13" ry="5.5" fill="#F7F6F2" stroke="#9DBBC2" stroke-width="1.4" />
+                <circle cx="151" cy="360" r="4.5" fill="#F7F6F2" stroke="#9DBBC2" stroke-width="1.3" />
 
-                <!-- 國道 58 號虛線 -->
+                <!-- 國道 58 號西海岸虛線 -->
                 <path d="M 168,342 Q 195,295 232,250 T 275,205 T 348,148 T 385,112"
-                      fill="none" stroke="rgba(28,43,94,0.22)" stroke-width="1.5" stroke-dasharray="3 4" />
+                      fill="none" stroke="rgba(28,43,94,0.22)" stroke-width="1.4" stroke-dasharray="3 4" />
 
                 <!-- 區域地名 -->
                 <g font-family="Noto Sans TC, sans-serif" font-size="10" fill="#5E6470" font-weight="500">
                   <text x="190" y="346">那霸市</text>
                   <text x="206" y="308">浦添市</text>
                   <text x="236" y="272">北谷町</text>
-                  <text x="205" y="210">讀谷村</text>
-                  <text x="310" y="242">宇流麻市</text>
+                  <text x="202" y="210">讀谷村</text>
+                  <text x="310" y="226">宇流麻市</text>
                   <text x="292" y="176">恩納村</text>
                   <text x="392" y="122">名護市</text>
                   <text x="315" y="114">本部町</text>
-                  <text x="352" y="67">古宇利島</text>
+                  <text x="352" y="69">古宇利島</text>
                 </g>
 
                 <g id="map-route-layer"></g>
@@ -1281,6 +1335,9 @@
                   <span>那霸機場 OKA 國際線</span>
                 </div>
               </div>
+              <div class="num-upright" style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--navy-08); font-size: 11.5px; color: var(--ink-body); text-align: right;">
+                行李額度：手提 7kg ＋ 托運 23kg
+              </div>
             </div>
           </article>
 
@@ -1302,6 +1359,9 @@
                   <strong class="num-upright">19:40</strong>
                   <span>臺中國際機場 RMQ T2</span>
                 </div>
+              </div>
+              <div class="num-upright" style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--navy-08); font-size: 11.5px; color: var(--ink-body); text-align: right;">
+                行李額度：手提 7kg ＋ 托運 23kg
               </div>
             </div>
           </article>
@@ -1423,7 +1483,7 @@
             time: '20:40–21:40',
             zh: 'Rozzz Stay 那霸旭橋站前',
             en: 'Rozzz Stay Naha Asahibashi Ekimae',
-            desc: '距機場車程約 10 分鐘，鄰近單軌旭橋站的簡約設計旅宿，辦理入住並休憩。',
+            desc: '距機場車程約 10 分鐘，鄰近單軌旭橋站的簡約設計旅宿，辦理入住（15:00–00:00）並休憩。',
             query: 'Rozzz Stay Naha Asahibashi Ekimae 沖縄県那覇市東町9-14',
             x: 168, y: 340,
             nextTravel: ''
@@ -1439,29 +1499,30 @@
           {
             id: 'd2-1',
             time: '08:10–08:33',
-            zh: '天空生活飯店旭橋站前出發',
-            en: 'Hotel Departure',
-            desc: '退房出發前往那霸新都心準備取車，車程約 23 分鐘。',
+            zh: 'Rozzz Stay 那霸旭橋站前出發',
+            en: 'Hotel Checkout & Departure',
+            desc: '退房（10:00 前）出發前往美榮橋站前店取車，車程約 8 分鐘。',
             query: 'Rozzz Stay Naha Asahibashi Ekimae 沖縄県那覇市東町9-14',
             x: 168, y: 340,
-            nextTravel: '車程 23 分'
+            nextTravel: '車程 8 分'
           },
           {
             id: 'd2-2',
             time: '08:33–09:13',
-            zh: 'Orix Car Share 新都心',
-            en: 'Orix Car Share Shintoshin',
-            desc: '辦理 2 台自駕車取車手續，檢查車況外觀與導航設定。',
-            query: 'Orix Car Share 那覇新都心センタービル Okinawa',
-            x: 182, y: 328,
-            nextTravel: '步行 12 分'
+            zh: 'ORIX 租車 美榮橋站前店',
+            en: 'ORIX Rent-A-Car Miebashi Station',
+            desc: '辦理 2 台自駕車取車手續（〒900-0013 沖縄県那覇市牧志2丁目17-12 いとみね會舘 1F），檢查車況外觀與導航設定。',
+            query: 'ORIX Rent-A-Car Miebashi Station 沖縄県那覇市牧志2丁目17-12',
+            mapUrl: 'https://maps.app.goo.gl/1CsYBJBSxzm7oSwi6',
+            x: 176, y: 338,
+            nextTravel: '車程 10 分'
           },
           {
             id: 'd2-3',
             time: '09:25–09:55',
             zh: 'Haruchii｜肉捲飯糰',
             en: 'Haruchii Pork Tamago Onigiri',
-            desc: '步行約 12 分鐘的在地人氣飯糰早餐，現點現做溫熱飽足（營業至 15:00）。',
+            desc: '在地人氣現點現做肉捲飯糰早餐，溫熱飽足（營業至 15:00）。',
             query: 'Haruchii 沖縄 那覇',
             x: 186, y: 322,
             nextTravel: '車程 8 分'
@@ -1542,41 +1603,41 @@
         day: 3,
         tabLabel: 'Day 3 12/19',
         dateFull: '12/19 週六',
-        theme: '海中公園、恩納海岸、美國村煙火',
+        theme: '勝連城跡、恩納海岸、美國村煙火',
         spots: [
           {
             id: 'd3-1',
-            time: '08:40–09:29',
-            zh: 'Lawson 宇流麻與那城照間店出發',
-            en: 'Departure',
-            desc: '沿海岸線一路北上前往名護部瀨名岬，車程約 49 分鐘。',
+            time: '08:50–09:05',
+            zh: '宇流麻海濱包棟旅宿出發',
+            en: 'Checkout & Departure',
+            desc: '退房（10:00 前）後沿宇流麻海岸南行前往勝連半島，車程約 15 分鐘。',
             query: 'ローソン うるま与那城照間店 Okinawa',
-            x: 320, y: 254,
-            nextTravel: '車程 49 分'
+            x: 344, y: 232,
+            nextTravel: '車程 15 分'
           },
           {
             id: 'd3-2',
-            time: '09:29–10:59',
-            zh: '部瀨名海中公園',
-            en: 'Busena Marine Park',
-            desc: '搭乘鯨魚造型玻璃底船並走進 360 度海中展望塔，近距離觀察熱帶珊瑚魚群。',
-            query: 'ブセナ海中公園 Okinawa',
-            x: 356, y: 144,
-            nextTravel: '車程 14 分'
+            time: '09:05–10:15',
+            zh: '勝連城跡',
+            en: 'Katsuren Castle Ruins',
+            desc: '座落於勝連半島丘陵的世界遺產琉球古城，蜿蜒石垣與 360 度俯瞰中城灣與海中道路的絕美海景。',
+            query: '勝連城跡 沖縄県うるま市',
+            x: 326, y: 242,
+            nextTravel: '車程 38 分'
           },
           {
             id: 'd3-3',
-            time: '11:13–11:53',
+            time: '10:53–11:38',
             zh: '御菓子御殿 恩納店',
             en: 'Okashigoten Onna Branch',
-            desc: '沖繩經典紅芋塔總店，面海露台可遠眺恩納村漸層藍海與伴手禮選購。',
+            desc: '橫越本島前往西海岸恩納村，沖繩經典紅芋塔總店，面海露台可遠眺漸層藍海與伴手禮選購。',
             query: '御菓子御殿 恩納店 Okinawa',
             x: 312, y: 174,
             nextTravel: '車程 7 分'
           },
           {
             id: 'd3-4',
-            time: '12:00–13:00',
+            time: '11:45–12:45',
             zh: '萬座毛',
             en: 'Cape Manzamo',
             desc: '隆起珊瑚礁形成的象鼻岩斷崖，海天一色的壯闊海岸步道。',
@@ -1586,7 +1647,7 @@
           },
           {
             id: 'd3-5',
-            time: '13:19–14:19',
+            time: '13:04–14:04',
             zh: '恩納之驛休息站',
             en: 'Onna no Eki Nakayukui Market',
             desc: '匯集在地農產、海葡萄丼、沖繩麵與刨冰的公路休息站午餐。',
@@ -1596,7 +1657,7 @@
           },
           {
             id: 'd3-6',
-            time: '14:32–15:32',
+            time: '14:17–15:17',
             zh: '雅器睦之里 讀谷陶器之里',
             en: 'Yachimun no Sato',
             desc: '讀谷陶器之里，紅瓦登窯與十餘間陶藝工房聚集的聚落，感受沖繩民藝器物溫度。',
@@ -1606,7 +1667,7 @@
           },
           {
             id: 'd3-7',
-            time: '15:39–16:39',
+            time: '15:24–16:24',
             zh: '座喜味城跡',
             en: 'Zakimi Castle Ruins',
             desc: '世界遺產琉球王國古城跡，優雅弧形石牆可俯瞰讀谷村與東海全景。',
@@ -1616,7 +1677,7 @@
           },
           {
             id: 'd3-8',
-            time: '17:06–18:06',
+            time: '16:51–18:00',
             zh: '北谷日落步道',
             en: 'Chatan Sunset Walk',
             desc: '沿著美濱海濱木棧道散步迎接冬日夕陽，建議 17:00 前先停好車。',
@@ -1626,7 +1687,7 @@
           },
           {
             id: 'd3-9',
-            time: '18:09–20:09',
+            time: '18:05–20:15',
             zh: '美國村煙火觀賞點',
             en: 'American Village Fireworks',
             desc: '異國霓虹街區漫步晚餐，靜候週六 20:00 施放煙火。',
@@ -1636,10 +1697,10 @@
           },
           {
             id: 'd3-10',
-            time: '21:22–22:22',
+            time: '21:28–22:28',
             zh: 'つなぐ Terrace MOTOBU',
             en: 'Tsunagu Terrace Motobu',
-            desc: '抵達本部町包棟住宿，享受靜謐寬敞的團體聚會空間。',
+            desc: '抵達本部町包棟住宿辦理入住（16:00 後），享受靜謐寬敞的團體聚會空間。',
             query: 'つなぐ Terrace MOTOBU 沖縄県国頭郡本部町東122-25',
             x: 332, y: 108,
             nextTravel: ''
@@ -1687,7 +1748,7 @@
             time: '12:44–14:14',
             zh: 'Orion 啤酒名護工廠',
             en: 'Orion Happy Park',
-            desc: '參觀沖繩代表性生啤釀造製程並享用新鮮現壓生啤（需事前官網預約 8 人導覽）。',
+            desc: '參觀沖繩代表性生啤釀造製程並享用新鮮現壓生啤（已於官網預訂 8 人導覽）。',
             query: 'オリオンハッピーパーク 名護 Okinawa',
             x: 382, y: 120,
             nextTravel: '車程 5 分'
@@ -1755,7 +1816,7 @@
             time: '08:20–12:00',
             zh: '沖繩美麗海水族館',
             en: 'Okinawa Churaumi Aquarium',
-            desc: '08:30 開門直奔黑潮之海、10:30 海豚劇場、11:15 鯨鯊餵食解說。',
+            desc: '08:30 開門直奔黑潮之海、10:30 海豚劇場、11:15 鯨鯊餵食解說（門票已於 KKday 預訂）。',
             query: '沖縄美ら海水族館 Okinawa',
             x: 312, y: 106,
             nextTravel: '車程 29 分'
@@ -1785,7 +1846,7 @@
             time: '13:56–14:56',
             zh: '古宇利海洋塔',
             en: 'Kouri Ocean Tower',
-            desc: '搭乘自動駕駛遊園車登上展望台，將跨海大橋與翡翠海灣盡收眼底。',
+            desc: '搭乘自動駕駛遊園車登上展望台，將跨海大橋與翡翠海灣盡收眼底（門票已於 KKday 預訂）。',
             query: '古宇利オーシャンタワー Okinawa',
             x: 366, y: 78,
             nextTravel: '車程 33 分'
@@ -1833,7 +1894,7 @@
             time: '08:40–10:13',
             zh: 'つなぐ Terrace MOTOBU 退房出發',
             en: 'Checkout & Departure',
-            desc: '收拾行囊退房，沿高速公路一路南下前往豐見城市瀨長島。',
+            desc: '收拾行囊退房（10:00 前），沿高速公路一路南下前往豐見城市瀨長島。',
             query: 'つなぐ Terrace MOTOBU 沖縄県国頭郡本部町東122-25',
             x: 332, y: 108,
             nextTravel: '車程 93 分'
@@ -1891,19 +1952,20 @@
           {
             id: 'd6-7',
             time: '18:08–18:48',
-            zh: 'Orix Car Share 新都心還車',
-            en: 'Car Return',
-            desc: '兩台車加滿油後辦理歸還手續（留意週二傍晚車潮）。',
-            query: 'Orix Car Share 那覇新都心センタービル Okinawa',
-            x: 182, y: 328,
-            nextTravel: '車程 11 分'
+            zh: 'ORIX 租車 美榮橋站前店還車',
+            en: 'ORIX Rent-A-Car Miebashi Return',
+            desc: '辦理 2 台車還車手續，營業時間 08:00–19:00（需繞至櫃檯後方還車處並預先加滿油）。',
+            query: 'ORIX Rent-A-Car Miebashi Station 沖縄県那覇市牧志2丁目17-12',
+            mapUrl: 'https://maps.app.goo.gl/1CsYBJBSxzm7oSwi6',
+            x: 176, y: 338,
+            nextTravel: '車程 6 分'
           },
           {
             id: 'd6-8',
             time: '18:59–19:59',
             zh: '松尾2號城市海洋飯店',
             en: 'Hotel Urbansea 2 Matsuo',
-            desc: '搭計程車約 11 分鐘抵達國際通旁旅宿，辦理連住兩晚入住手續。',
+            desc: '抵達國際通旁旅宿，辦理連住兩晚入住手續（15:00–22:00）。',
             query: 'Hotel Urbansea 2 Matsuo 沖縄県那覇市松尾2-8-45',
             x: 175, y: 342,
             nextTravel: '步行 4 分'
@@ -1961,7 +2023,7 @@
             time: '09:24–11:24',
             zh: '首里城公園',
             en: 'Shurijo Castle Park',
-            desc: '漫步世界遺產古城牆與正殿復興展示區，俯瞰那霸市區與遠方海景。',
+            desc: '漫步世界遺產古城牆與正殿復興展示區，俯瞰那霸市區與遠方海景（已於官網預訂）。',
             query: '首里城公園 Okinawa',
             x: 201, y: 338,
             nextTravel: '步行 9 分'
@@ -2039,7 +2101,7 @@
             time: '08:00–09:00',
             zh: '松尾2號城市海洋飯店退房寄放行李',
             en: 'Checkout & Luggage Drop',
-            desc: '整理行李辦理退房並寄放於飯店櫃檯，輕裝展開最後一日市區散策。',
+            desc: '整理行李辦理退房（11:00 前）並寄放於飯店櫃檯，輕裝展開最後一日市區散策。',
             query: 'Hotel Urbansea 2 Matsuo 沖縄県那覇市松尾2-8-45',
             x: 175, y: 342,
             nextTravel: '步行 2 分'
@@ -2059,9 +2121,9 @@
             time: '10:18–11:18',
             zh: '甘味處 萬丸 那霸泉崎店',
             en: 'Kanmidokoro Manmaru',
-            desc: '溫馨小巧的日式和菓子與朝食茶屋（店內座位較少，8 人需做好分桌準備）。',
+            desc: '人氣日式早晨咖啡與紅豆吐司甜品店（週四營業，店面小巧建議分桌入座）。',
             query: '甘味処 万丸 那覇泉崎店 Okinawa',
-            x: 169, y: 342,
+            x: 171, y: 340,
             nextTravel: '步行 13 分'
           },
           {
@@ -2069,9 +2131,9 @@
             time: '11:31–12:31',
             zh: '福州園',
             en: 'Fukushuen Garden',
-            desc: '紀念那霸與福州締結友好城市的江南風庭園，亭台樓閣與瀑布造景清幽雅致。',
+            desc: '融合閩南園林亭台樓閣與瀑布流水的城市綠洲，靜心漫步拍照。',
             query: '福州園 那覇 Okinawa',
-            x: 166, y: 338,
+            x: 168, y: 338,
             nextTravel: '步行 10 分'
           },
           {
@@ -2079,9 +2141,9 @@
             time: '12:41–13:41',
             zh: '波上宮',
             en: 'Naminoue Shrine',
-            desc: '佇立於珊瑚礁懸崖之上的琉球八社之首，俯瞰波之上海灘與湛藍海面。',
-            query: '波上宮 那覇 Okinawa',
-            x: 162, y: 335,
+            desc: '矗立於珊瑚礁懸崖上的琉球八社之首，俯瞰那霸海灘並祈求旅途平安。',
+            query: '波上宮 Okinawa',
+            x: 164, y: 335,
             nextTravel: '步行 2 分'
           },
           {
@@ -2089,17 +2151,17 @@
             time: '13:43–14:43',
             zh: 'Maruya 食堂',
             en: 'Maruya Shokudo',
-            desc: 'まるや食堂，步行 2 分鐘即達的若狹在地家庭食堂，享用樸實道地的沖繩定食午餐。',
-            query: 'まるや食堂 那覇 若狭 Okinawa',
-            x: 164, y: 334,
-            nextTravel: '領行李往機場'
+            desc: 'まるや食堂，波上宮旁樸實道地的沖繩家常定食小館，享用返台前最後一餐。',
+            query: 'まるや食堂 若狭 那覇 Okinawa',
+            x: 165, y: 336,
+            nextTravel: '車程 15 分'
           },
           {
             id: 'd8-7',
-            time: '15:19–16:19',
-            zh: '那霸機場',
-            en: 'Naha Airport',
-            desc: '回飯店領行李後搭 2 台計程車前往機場（起飛前 2.5 小時抵達），搭乘星宇 JX303 18:50 返台。',
+            time: '15:19–18:50',
+            zh: '那霸機場 返台',
+            en: 'Naha Airport Departure',
+            desc: '回飯店取回寄放行李並分乘 2 台計程車前往機場（車程約 10–15 分鐘），搭乘 18:50 星宇 JX303 返抵台中。',
             query: '那覇空港 国際線旅客ターミナル Okinawa',
             x: 158, y: 348,
             nextTravel: ''
@@ -2108,39 +2170,55 @@
       }
     ];
 
-    // 4 間住宿資料
+    // 4 間住宿資料（含入住／退房時間與訂房連結）
     const STAYS_DATA = [
       {
         dates: '12/17–12/18 (1晚)',
-        title: 'Rozzz Stay Naha Asahibashi Ekimae',
-        sub: 'ロズステイ那覇旭橋駅前 / 前身為天空生活飯店旭橋站前',
+        title: 'RozzZ STAY ロズステイ那覇旭橋駅前',
+        sub: 'Rozzz Stay Naha Asahibashi Ekimae',
+        checkIn: '12/17 (四) 15:00–00:00',
+        checkOut: '12/18 (五) 04:00–10:00',
         jpAddr: '〒900-0034 沖縄県那覇市東町9-14',
         enAddr: '9-14 Higashimachi, Naha-shi, Okinawa 900-0034, Japan',
-        query: 'Rozzz Stay Naha Asahibashi Ekimae 沖縄県那覇市東町9-14'
+        query: 'Rozzz Stay Naha Asahibashi Ekimae 沖縄県那覇市東町9-14',
+        bookingLabel: 'BOOKING ↗',
+        bookingUrl: 'https://www.booking.com/Share-TN6L3f'
       },
       {
         dates: '12/18–12/19 (1晚)',
-        title: '中部 / 宇流麻周邊住宿',
-        sub: '參考補給點：Lawson 宇流麻與那城照間店',
-        jpAddr: '〒904-2301 沖縄県うるま市与那城照間',
+        title: '宇流麻海濱包棟旅宿',
+        sub: 'Uruma Coastal Stay · 房東 Sei',
+        checkIn: '12/18 (五) 15:00 後',
+        checkOut: '12/19 (六) 10:00 前',
+        jpAddr: '〒904-2301 沖縄県うるま市与那城照間（參考補給點：Lawson 宇流麻與那城照間店）',
         enAddr: 'Yonashiro Teruma, Uruma-shi, Okinawa 904-2301, Japan',
-        query: 'ローソン うるま与那城照間店 沖縄県うるま市与那城照間'
+        query: 'ローソン うるま与那城照間店 沖縄県うるま市与那城照間',
+        bookingLabel: 'AIRBNB ↗',
+        bookingUrl: 'https://www.airbnb.com.tw/rooms/24567961?source_impression_id=p3_1797260678_P3hsNOsYmtCVCYQD'
       },
       {
         dates: '12/19–12/22 (3晚)',
         title: 'つなぐ Terrace MOTOBU',
         sub: 'Tsunagu Terrace Motobu / 本部町包棟住宿',
+        checkIn: '12/19 (六) 16:00 後',
+        checkOut: '12/22 (二) 10:00 前',
         jpAddr: '〒905-0211 沖縄県国頭郡本部町東122-25',
         enAddr: '122-25 Higashi, Motobu-cho, Kunigami-gun, Okinawa 905-0211, Japan',
-        query: 'つなぐ Terrace MOTOBU 沖縄県国頭郡本部町東122-25'
+        query: 'つなぐ Terrace MOTOBU 沖縄県国頭郡本部町東122-25',
+        bookingLabel: 'AIRBNB ↗',
+        bookingUrl: 'https://www.airbnb.com.tw/rooms/1556493120859467260?adults=1&s=67&unique_share_id=7ff5b337-4bd6-4616-9026-bd4292cff407'
       },
       {
         dates: '12/22–12/24 (2晚)',
         title: '松尾2號城市海洋飯店',
         sub: 'Hotel Urbansea 2 Matsuo',
+        checkIn: '12/22 (二) 15:00–22:00',
+        checkOut: '12/24 (四) 11:00 前',
         jpAddr: '〒900-0013 沖縄県那覇市松尾2-8-45',
         enAddr: '2-8-45 Matsuo, Naha-shi, Okinawa 900-0013, Japan',
-        query: 'Hotel Urbansea 2 Matsuo 沖縄県那覇市松尾2-8-45'
+        query: 'Hotel Urbansea 2 Matsuo 沖縄県那覇市松尾2-8-45',
+        bookingLabel: 'BOOKING ↗',
+        bookingUrl: 'https://www.booking.com/Share-l49Oi0'
       }
     ];
 
@@ -2352,7 +2430,7 @@
                       <h3 class="tl-name-zh">${s.zh}</h3>
                       <span class="tl-name-en">${s.en}</span>
                     </div>
-                    <a class="tl-map-pill" href="${googleSearchUrl(s.query)}" target="_blank" rel="noopener noreferrer">MAP</a>
+                    <a class="tl-map-pill" href="${s.mapUrl || googleSearchUrl(s.query)}" target="_blank" rel="noopener noreferrer">MAP</a>
                   </div>
                   <p class="tl-desc">${s.desc}</p>
                   <hr class="tl-divider" />
@@ -2392,12 +2470,23 @@
             <span class="stay-tag num-upright">${st.dates}</span>
             <h3 class="stay-title">${st.title}</h3>
             <p class="stay-sub">${st.sub}</p>
+            <div class="stay-checkin-row num-upright">
+              <div class="stay-ci-col">
+                <span>CHECK-IN 入住</span>
+                <strong>${st.checkIn}</strong>
+              </div>
+              <div class="stay-ci-col">
+                <span>CHECK-OUT 退房</span>
+                <strong>${st.checkOut}</strong>
+              </div>
+            </div>
             <div class="stay-addr-box num-upright">
               <div>日文：${st.jpAddr}</div>
               <div style="margin-top: 2px; color: var(--ink-body); font-size: 11.5px;">英文：${st.enAddr}</div>
             </div>
           </div>
           <div class="stay-actions">
+            <a class="btn-booking" href="${st.bookingUrl}" target="_blank" rel="noopener noreferrer">${st.bookingLabel}</a>
             <button type="button" class="btn-copy" data-copy="${st.jpAddr}">COPY JP</button>
             <a class="tl-map-pill" href="${googleSearchUrl(st.query)}" target="_blank" rel="noopener noreferrer">MAP</a>
           </div>

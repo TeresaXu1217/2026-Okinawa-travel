@@ -173,65 +173,37 @@
       }
     }
 
-    .container-safe {
+    .page-container {
       width: 100%;
       max-width: 820px;
       margin: 0 auto;
-      padding: 28px 20px 72px;
+      padding: 32px 20px 76px;
     }
 
     /* =========================================
-       1. 無框滿版首頁主視覺（Full-Viewport Borderless Poster）
+       1. 無框滿版純色漸層海報封面
     ========================================= */
     .hero-poster {
       position: relative;
       width: 100%;
       min-height: calc(100vh - 56px);
       min-height: calc(100svh - 56px);
-      background: linear-gradient(172deg, #5BA3B2 0%, #316A8A 46%, #1C2B5E 100%);
+      background: linear-gradient(180deg, #3E6E8A 0%, #2D5378 52%, #1D3766 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
       text-align: center;
-      padding: 48px 24px 36px;
+      padding: 56px 20px 40px;
       color: #FFFFFF;
       overflow: hidden;
-    }
-
-    .hero-water-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      opacity: 0.62;
-      animation: waterFloat 18s ease-in-out infinite alternate;
-    }
-
-    .hero-shade {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 50% 38%, rgba(104, 172, 185, 0.12) 0%, rgba(28, 43, 94, 0.54) 100%),
-        linear-gradient(180deg, rgba(28, 43, 94, 0.25) 0%, rgba(28, 43, 94, 0.14) 50%, rgba(28, 43, 94, 0.60) 100%);
-      pointer-events: none;
-    }
-
-    @keyframes waterFloat {
-      0% {
-        transform: scale(1.02) translate(0, 0);
-      }
-      100% {
-        transform: scale(1.09) translate(-1.5%, -1.5%);
-      }
     }
 
     .hero-block {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -240,107 +212,110 @@
     .hero-bracket {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
       font-family: 'Noto Serif TC', Georgia, serif;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.24em;
-      color: rgba(242, 240, 235, 0.94);
-      text-shadow: 0 2px 12px rgba(28, 43, 94, 0.45);
+      padding-left: 0.24em;
+      color: rgba(242, 240, 235, 0.92);
+      white-space: nowrap;
     }
 
     .hero-center-group {
-      margin: 28px 0;
+      margin: 36px 0;
     }
 
     .hero-display-title {
       font-family: 'Noto Serif TC', Georgia, serif;
-      font-size: clamp(44px, 11vw, 62px);
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      padding-left: 0.2em;
+      font-size: clamp(1.35rem, 4.8vw, 1.85rem);
+      font-weight: 500;
+      letter-spacing: 0.32em;
+      padding-left: 0.32em;
       color: #FFFFFF;
-      line-height: 1.2;
-      text-shadow: 0 4px 24px rgba(28, 43, 94, 0.48);
+      line-height: 1.4;
+      white-space: nowrap;
     }
 
     .hero-serif-date {
-      margin-top: 16px;
+      margin-top: 18px;
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(22px, 5vw, 27px);
+      font-size: clamp(1.25rem, 4.4vw, 1.65rem);
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
+      padding-left: 0.16em;
       color: #F2F0EB;
-      text-shadow: 0 2px 14px rgba(28, 43, 94, 0.45);
+      white-space: nowrap;
     }
 
-    .hero-star {
-      margin: 26px 0 24px;
-      font-size: 18px;
-      line-height: 1;
-      color: rgba(242, 240, 235, 0.92);
-      text-shadow: 0 2px 10px rgba(28, 43, 94, 0.4);
+    .hero-snowflake {
+      margin: 32px 0 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      opacity: 0.92;
     }
 
     .hero-poem {
       font-family: 'Noto Serif TC', Georgia, serif;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 400;
       letter-spacing: 0.22em;
       padding-left: 0.22em;
-      line-height: 2.25;
-      color: rgba(255, 255, 255, 0.95);
-      text-shadow: 0 2px 14px rgba(28, 43, 94, 0.48);
+      line-height: 2.35;
+      color: rgba(255, 255, 255, 0.94);
     }
 
     .hero-archive-label {
-      margin-top: 26px;
+      margin-top: 32px;
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
-      letter-spacing: 0.28em;
-      padding-left: 0.28em;
+      letter-spacing: 0.26em;
+      padding-left: 0.26em;
       text-transform: uppercase;
-      color: rgba(242, 240, 235, 0.85);
+      color: rgba(242, 240, 235, 0.82);
       white-space: nowrap;
     }
 
     .hero-divider {
       width: 100%;
-      max-width: 300px;
+      max-width: 280px;
       height: 1px;
       border: none;
-      background: rgba(255, 255, 255, 0.28);
-      margin: 22px 0 18px;
+      background: rgba(255, 255, 255, 0.24);
+      margin: 0 0 20px;
     }
 
     .hero-route-sig {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 13.5px;
+      font-size: clamp(11.5px, 3.3vw, 13.5px);
       font-weight: 600;
-      letter-spacing: 0.22em;
-      padding-left: 0.22em;
+      letter-spacing: 0.2em;
+      padding-left: 0.2em;
       color: #FFFFFF;
+      white-space: nowrap;
     }
 
     .hero-meta-sig {
-      margin-top: 5px;
+      margin-top: 6px;
       font-family: 'Noto Sans TC', sans-serif;
       font-size: 10px;
       font-weight: 500;
-      letter-spacing: 0.18em;
-      padding-left: 0.18em;
-      color: rgba(242, 240, 235, 0.82);
+      letter-spacing: 0.16em;
+      padding-left: 0.16em;
+      color: rgba(242, 240, 235, 0.78);
+      white-space: nowrap;
     }
 
     .hero-scroll-btn {
       appearance: none;
-      margin-top: 20px;
+      margin-top: 22px;
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.36);
-      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.10);
       color: #FFFFFF;
       font-size: 14px;
       display: inline-flex;
@@ -350,7 +325,7 @@
     }
 
     .hero-scroll-btn:hover {
-      background: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.22);
       transform: translateY(2px);
     }
 
@@ -624,7 +599,7 @@
     }
 
     /* =========================================
-       雙欄極簡時間軸（左側 88px 正體時間 + 中線 + 右側景點與膠囊 MAP）
+       雙欄極簡時間軸（左側正體時間 + 中線 + 右側景點與膠囊 MAP）
     ========================================= */
     .day-section-block {
       margin-bottom: 34px;
@@ -798,7 +773,7 @@
 
     .tl-name-en {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 500;
       color: var(--ink-body);
       line-height: 1.35;
@@ -1172,34 +1147,12 @@
   <main class="app-main">
 
     <!-- =====================================
-         VIEW 1：無框滿版海報主視覺 ＋ ITINERARY
+         VIEW 1：無框滿版純色漸層海報封面 ＋ ITINERARY
     ====================================== -->
     <div id="view-main" class="view-panel active">
 
-      <!-- 無框滿版碧藍波光海報封面 -->
+      <!-- 無框滿版純色漸層海報封面 -->
       <section class="hero-poster">
-        <svg class="hero-water-svg" viewBox="0 0 900 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <filter id="okinawa-caustics" x="-10%" y="-10%" width="120%" height="120%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.017 0.025" numOctaves="4" seed="14" result="noise" />
-              <feColorMatrix type="matrix" values="
-                0 0 0 0 0.88
-                0 0 0 0 0.97
-                0 0 0 0 1.00
-                0 0 0 1.75 -0.48" in="noise" result="brightWeb" />
-              <feGaussianBlur stdDeviation="0.6" in="brightWeb" />
-            </filter>
-            <linearGradient id="deepSeaGrad" x1="15%" y1="0%" x2="85%" y2="100%">
-              <stop offset="0%" stop-color="#68ACB9" />
-              <stop offset="48%" stop-color="#336C8C" />
-              <stop offset="100%" stop-color="#1C2B5E" />
-            </linearGradient>
-          </defs>
-          <rect width="900" height="1200" fill="url(#deepSeaGrad)" />
-          <rect width="900" height="1200" filter="url(#okinawa-caustics)" opacity="0.62" />
-        </svg>
-        <div class="hero-shade"></div>
-
         <!-- 頂部括號題字 -->
         <div class="hero-block">
           <div class="hero-bracket">[ 追光莫停留 · 海風慢行時 ]</div>
@@ -1210,7 +1163,19 @@
           <h1 class="hero-display-title">逐海而行</h1>
           <div class="hero-serif-date">2026.12.17 — 12.24</div>
 
-          <div class="hero-star" aria-hidden="true">✳</div>
+          <!-- 純白內嵌 SVG 八角雪花結晶圖示（避免手機系統顯示綠色 Emoji） -->
+          <div class="hero-snowflake" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round">
+              <line x1="12" y1="2" x2="12" y2="22" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+              <line x1="19.07" y1="4.93" x2="4.93" y2="19.07" />
+              <polyline points="9.5,5.5 12,8 14.5,5.5" />
+              <polyline points="9.5,18.5 12,16 14.5,18.5" />
+              <polyline points="5.5,9.5 8,12 5.5,14.5" />
+              <polyline points="18.5,9.5 16,12 18.5,14.5" />
+            </svg>
+          </div>
 
           <p class="hero-poem">
             沿著五十八號公路向北<br />
@@ -1231,7 +1196,7 @@
       </section>
 
       <!-- 行程區塊（嚴格左右 20px 安全邊距） -->
-      <div id="itinerary-section" class="container-safe">
+      <div id="itinerary-section" class="page-container">
         <div class="sec-header">
           <div class="sec-kicker num-upright">01 · ROUTE &amp; TIMELINE</div>
           <h2 class="sec-title">Itinerary</h2>
@@ -1306,7 +1271,7 @@
          VIEW 2：STAY & FLIGHT（無自駕提醒卡、無右上中文副標）
     ====================================== -->
     <div id="view-stay" class="view-panel">
-      <div class="container-safe">
+      <div class="page-container">
         <div class="sec-header">
           <div class="sec-kicker num-upright">02 · FLIGHT &amp; STAY</div>
           <h2 class="sec-title">Stay &amp; Flight</h2>
@@ -1366,7 +1331,7 @@
          VIEW 3：PACKING（純閱讀雜誌卡片、無勾選框）
     ====================================== -->
     <div id="view-packing" class="view-panel">
-      <div class="container-safe">
+      <div class="page-container">
         <div class="sec-header">
           <div class="sec-kicker num-upright">03 · PACKING LIST</div>
           <h2 class="sec-title">Packing List</h2>
@@ -1520,9 +1485,9 @@
           {
             id: 'd2-4',
             time: '10:03–10:33',
-            zh: 'hoppepan 浦添麵包店',
-            en: 'Hoppepan Bakery',
-            desc: '藏身住宅區的日式手作麵包坊，10:00 開門出爐香氣四溢（僅收日幣現金）。',
+            zh: 'hoppepan',
+            en: 'Hoppepan Bakery Urasoe',
+            desc: '藏身浦添住宅區的日式手作麵包坊，10:00 開門出爐香氣四溢（僅收日幣現金）。',
             query: 'hoppepan 沖縄県浦添市',
             x: 194, y: 306,
             nextTravel: '車程 12 分'
@@ -1598,7 +1563,7 @@
           {
             id: 'd3-1',
             time: '08:40–09:29',
-            zh: '宇流麻住宿出發',
+            zh: '宇流麻出發北上',
             en: 'Morning Departure',
             desc: '沿海岸線一路北上前往名護部瀨名岬，車程約 49 分鐘。',
             query: 'ローソン うるま与那城照間店 Okinawa',
@@ -1648,9 +1613,9 @@
           {
             id: 'd3-6',
             time: '14:32–15:32',
-            zh: '讀谷村 雅器睦之里',
+            zh: '雅器睦之里',
             en: 'Yachimun no Sato',
-            desc: '紅瓦登窯與十餘間陶藝工房聚集的陶器聚落，感受沖繩民藝器物溫度。',
+            desc: '讀谷陶器之里，紅瓦登窯與十餘間陶藝工房聚集的聚落，感受沖繩民藝器物溫度。',
             query: 'やちむんの里 読谷村 Okinawa',
             x: 256, y: 218,
             nextTravel: '車程 7 分'
@@ -1658,7 +1623,7 @@
           {
             id: 'd3-7',
             time: '15:39–16:39',
-            zh: '座喜味城跡',
+            zh: '座喜味城跡停車場',
             en: 'Zakimi Castle Ruins',
             desc: '世界遺產琉球王國古城跡，優雅弧形石牆可俯瞰讀谷村與東海全景。',
             query: '座喜味城跡 Okinawa',
@@ -1670,14 +1635,14 @@
             time: '17:06–18:06',
             zh: '北谷日落步道',
             en: 'Chatan Sunset Walk',
-            desc: '沿著美濱海濱木棧道散步迎接冬日夕陽，建議 17:00 前停妥兩台車。',
+            desc: '沿著美濱海濱木棧道散步迎接冬日夕陽，建議 17:00 前停進北谷町美浜或 Fisherina 公共停車場。',
             query: '北谷公園サンセットビーチ Okinawa',
             x: 226, y: 264,
             nextTravel: '步行 3 分'
           },
           {
             id: 'd3-9',
-            time: '18:09–20:15',
+            time: '18:09–20:09',
             zh: '美國村煙火觀賞點',
             en: 'American Village Fireworks',
             desc: '異國霓虹街區漫步晚餐，靜候週六 20:00 海上冬夜煙火施放。',
@@ -1706,7 +1671,7 @@
           {
             id: 'd4-1',
             time: '08:30–08:42',
-            zh: 'つなぐ Terrace MOTOBU 出發',
+            zh: '本部町包棟出發',
             en: 'Morning Departure',
             desc: '從本部町住宿出發前往世界遺產今歸仁城跡，車程約 12 分鐘。',
             query: 'つなぐ Terrace MOTOBU 沖縄県国頭郡本部町東122-25',
@@ -1716,7 +1681,7 @@
           {
             id: 'd4-2',
             time: '08:42–10:12',
-            zh: '今歸仁城跡',
+            zh: '今歸仁城跡入口',
             en: 'Nakijin Castle Ruins',
             desc: '依山勢蜿蜒的壯麗古城石垣，居高臨下眺望翡翠色北海岸線。',
             query: '今帰仁城跡 Okinawa',
@@ -1736,7 +1701,7 @@
           {
             id: 'd4-4',
             time: '12:44–14:14',
-            zh: 'Orion 啤酒名護工廠',
+            zh: 'Orion 啤酒廠（名護工廠）',
             en: 'Orion Happy Park',
             desc: '參觀沖繩代表性生啤釀造製程並享用新鮮現壓生啤（須完全事前網路預約）。',
             query: 'オリオンハッピーパーク 名護 Okinawa',
@@ -1766,11 +1731,21 @@
           {
             id: 'd4-7',
             time: '17:07–18:07',
-            zh: '星巴克 名護21世紀之森公園店',
+            zh: '星巴克 名護21世紀之森公園あけみおてらす店',
             en: 'Starbucks Nago 21st Century Forest',
-            desc: '步行 4 分鐘即達的木質建築門市，點杯熱飲歇腳小憩後返回本部町住宿。',
+            desc: '步行 4 分鐘即達的木質建築門市，點杯熱飲歇腳小憩。',
             query: 'スターバックス コーヒー 名護21世紀の森公園あけみおてらす店 Okinawa',
             x: 365, y: 130,
+            nextTravel: '車程 24 分'
+          },
+          {
+            id: 'd4-8',
+            time: '18:31–19:31',
+            zh: '返回 つなぐ Terrace MOTOBU',
+            en: 'Return to Tsunagu Terrace Motobu',
+            desc: '驅車返回本部町包棟旅宿休息，享用晚餐與歡聚時光。',
+            query: 'つなぐ Terrace MOTOBU 沖縄県国頭郡本部町東122-25',
+            x: 332, y: 108,
             nextTravel: ''
           }
         ]
@@ -1783,6 +1758,16 @@
         spots: [
           {
             id: 'd5-1',
+            time: '08:08–08:20',
+            zh: '本部町住宿出發',
+            en: 'Morning Departure',
+            desc: '從本部町包棟旅宿出發前往海洋博公園，車程約 12 分鐘。',
+            query: 'つなぐ Terrace MOTOBU 沖縄県国頭郡本部町東122-25',
+            x: 332, y: 108,
+            nextTravel: '車程 12 分'
+          },
+          {
+            id: 'd5-2',
             time: '08:20–12:00',
             zh: '沖繩美麗海水族館',
             en: 'Okinawa Churaumi Aquarium',
@@ -1792,7 +1777,7 @@
             nextTravel: '車程 29 分'
           },
           {
-            id: 'd5-2',
+            id: 'd5-3',
             time: '12:29–12:49',
             zh: '古宇利大橋 南端觀景台',
             en: 'Kouri Bridge South Observatory',
@@ -1802,7 +1787,7 @@
             nextTravel: '車程 4 分'
           },
           {
-            id: 'd5-3',
+            id: 'd5-4',
             time: '12:53–13:53',
             zh: '古宇利蝦蝦飯',
             en: 'KOURI SHRIMP',
@@ -1812,7 +1797,7 @@
             nextTravel: '車程 3 分'
           },
           {
-            id: 'd5-4',
+            id: 'd5-5',
             time: '13:56–14:56',
             zh: '古宇利海洋塔',
             en: 'Kouri Ocean Tower',
@@ -1822,7 +1807,7 @@
             nextTravel: '車程 33 分'
           },
           {
-            id: 'd5-5',
+            id: 'd5-6',
             time: '15:29–16:29',
             zh: 'Hanasaki Marche',
             en: 'Hanasaki Marche Motobu',
@@ -1832,13 +1817,23 @@
             nextTravel: '步行 1 分'
           },
           {
-            id: 'd5-6',
-            time: '16:30–17:40',
+            id: 'd5-7',
+            time: '16:30–17:30',
             zh: '星巴克 沖繩本部町店',
             en: 'Starbucks Okinawa Motobu',
-            desc: '緊鄰 Hanasaki Marche 的海景門市，17:15 迎接約 17:40 的海岸日落後返回住宿。',
+            desc: '緊鄰 Hanasaki Marche 的海景門市，17:15 迎接約 17:40 的海岸日落。',
             query: 'スターバックス コーヒー 沖縄本部町店 Okinawa',
             x: 318, y: 114,
+            nextTravel: '車程 10 分'
+          },
+          {
+            id: 'd5-8',
+            time: '17:40–18:40',
+            zh: '返回 つなぐ Terrace MOTOBU',
+            en: 'Return to Tsunagu Terrace Motobu',
+            desc: '返回本部町包棟旅宿休息整理，準備隔日南下行程。',
+            query: 'つなぐ Terrace MOTOBU 沖縄県国頭郡本部町東122-25',
+            x: 332, y: 108,
             nextTravel: ''
           }
         ]
@@ -1852,8 +1847,8 @@
           {
             id: 'd6-1',
             time: '08:40–10:13',
-            zh: 'つなぐ Terrace MOTOBU 退房南下',
-            en: 'Southbound Drive',
+            zh: '退房南下前往瀨長島',
+            en: 'Southbound Drive to Senaga Island',
             desc: '收拾行囊退房，沿高速公路一路南下前往豐見城市瀨長島，車程約 1 小時 33 分。',
             query: 'つなぐ Terrace MOTOBU 沖縄県国頭郡本部町東122-25',
             x: 332, y: 108,
@@ -1872,7 +1867,7 @@
           {
             id: 'd6-3',
             time: '10:47–11:47',
-            zh: '幸福鬆餅 瀨長島店',
+            zh: '幸福鬆餅 瀨長島 Umikaji Terrace 店',
             en: 'A Happy Pancake Okinawa',
             desc: '位於海風露台第 32 號店舖的幸せのパンケーキ店，主打現點現做的無泡打粉舒芙蕾厚鬆餅，並坐擁海景與近距離看飛機起降的視野（11:00 營業，現場候位）。',
             query: '幸せのパンケーキ ウミカジテラス沖縄店',
@@ -1892,7 +1887,7 @@
           {
             id: 'd6-5',
             time: '15:21–16:21',
-            zh: '漁師食堂 大奔舞 魚大統漁',
+            zh: '漁師食堂 大奔舞',
             en: 'Gyoushi Shokudo Tomari',
             desc: '位於泊港漁市場周邊的海鮮食堂，品嚐當日現撈生魚片丼與炸魚料理（漁市場攤位約 17:00 收攤）。',
             query: '泊いゆまち 沖縄',
@@ -1912,7 +1907,7 @@
           {
             id: 'd6-7',
             time: '18:08–18:48',
-            zh: 'Orix Car Share 新都心還車',
+            zh: 'Orix Car Share 新都心（還車）',
             en: 'Orix Car Share Return',
             desc: '兩台車加滿油後辦理歸還手續，結束六天自駕行程。',
             query: 'Orix Car Share 那覇新都心センタービル Okinawa',
@@ -1923,7 +1918,7 @@
             id: 'd6-8',
             time: '18:59–19:59',
             zh: '松尾2號城市海洋飯店',
-            en: 'Hotel Urbansea 2 Matsuo',
+            en: 'Urban Ocean Hotel Matsuo 2',
             desc: '搭計程車約 11 分鐘抵達國際通旁旅宿，辦理連住兩晚入住手續。',
             query: 'Hotel Urbansea 2 Matsuo 沖縄県那覇市松尾2-8-45',
             x: 175, y: 342,
@@ -1931,7 +1926,7 @@
           },
           {
             id: 'd6-9',
-            time: '20:03–21:15',
+            time: '20:03–21:03',
             zh: '國際通',
             en: 'Kokusai Dori',
             desc: '步行 4 分鐘即達那霸最熱鬧的商店街，享用沖繩居酒屋晚餐與夜逛。',
@@ -1950,9 +1945,9 @@
           {
             id: 'd7-1',
             time: '08:30–08:44',
-            zh: '松尾2號城市海洋飯店出發',
+            zh: '松尾2號飯店出發',
             en: 'Taxi to Shuri',
-            desc: '8 位大人分乘 2 台計程車前往首里，車程約 14 分鐘。',
+            desc: '無租車日，8 位大人建議叫 2 台計程車分乘前往首里，車程約 14 分鐘。',
             query: 'Hotel Urbansea 2 Matsuo 沖縄県那覇市松尾2-8-45',
             x: 175, y: 342,
             nextTravel: '車程 14 分'
@@ -1990,7 +1985,7 @@
           {
             id: 'd7-5',
             time: '11:33–12:33',
-            zh: '西來院 達磨寺',
+            zh: '西來院（達磨寺）',
             en: 'Sairai-in Daruma Temple',
             desc: '首里靜謐古剎，境內供奉祈求良緣與平安的可愛達磨不倒翁。',
             query: '西来院 達磨寺 首里 Okinawa',
@@ -2002,7 +1997,7 @@
             time: '12:36–13:36',
             zh: '咖哩遊戲',
             en: 'Curry Amusement Park Shuri',
-            desc: '首里周邊特色香料咖哩小店，享用暖心手作午餐。',
+            desc: 'カレーの遊園地，首里周邊特色香料咖哩小店，享用暖心手作午餐。',
             query: 'カレーの遊園地 首里 Okinawa',
             x: 192, y: 343,
             nextTravel: '車程 19 分'
@@ -2029,12 +2024,22 @@
           },
           {
             id: 'd7-9',
-            time: '17:06–18:10',
+            time: '17:06–18:06',
             zh: '那霸國際通商店街',
             en: 'Naha Kokusai Dori',
-            desc: '採買黑糖、雪鹽與泡盛伴手禮，隨後步行 4 分鐘返回松尾2號飯店休息。',
+            desc: '採買黑糖、雪鹽與泡盛伴手禮，感受那霸夜晚熱鬧氛圍。',
             query: '那覇国際通り商店街 Okinawa',
-            x: 175, y: 340,
+            x: 176, y: 341,
+            nextTravel: '步行 4 分'
+          },
+          {
+            id: 'd7-10',
+            time: '18:10–19:10',
+            zh: '返回松尾2號城市海洋飯店',
+            en: 'Return to Hotel Urbansea 2 Matsuo',
+            desc: '步行 4 分鐘返回旅宿休憩整理戰利品。',
+            query: 'Hotel Urbansea 2 Matsuo 沖縄県那覇市松尾2-8-45',
+            x: 175, y: 342,
             nextTravel: ''
           }
         ]
@@ -2048,9 +2053,9 @@
           {
             id: 'd8-1',
             time: '08:00–09:00',
-            zh: '松尾2號城市海洋飯店退房',
+            zh: '退房寄放行李',
             en: 'Hotel Check-out',
-            desc: '整理行李辦理退房並寄放於櫃檯，輕裝展開最後一日市區散策。',
+            desc: '整理行李辦理退房並寄放於松尾2號飯店櫃檯，輕裝展開最後一日市區散策。',
             query: 'Hotel Urbansea 2 Matsuo 沖縄県那覇市松尾2-8-45',
             x: 175, y: 342,
             nextTravel: '步行 2 分'
@@ -2100,17 +2105,17 @@
             time: '13:43–14:43',
             zh: 'Maruya 食堂',
             en: 'Maruya Shokudo',
-            desc: '步行 2 分鐘即達的若狹在地家庭食堂，享用樸實道地的沖繩定食午餐。',
+            desc: 'まるや食堂，步行 2 分鐘即達的若狹在地家庭食堂，享用樸實道地的沖繩定食午餐。',
             query: 'まるや食堂 那覇 若狭 Okinawa',
             x: 164, y: 334,
             nextTravel: '領行李往機場'
           },
           {
             id: 'd8-7',
-            time: '15:19–18:50',
-            zh: '那霸機場 返台',
+            time: '15:19–16:19',
+            zh: '那霸機場',
             en: 'Naha Airport Departure',
-            desc: '回飯店領取行李後搭 2 台計程車約 15 分鐘抵達機場，搭乘 18:50 星宇 JX303 返抵台中。',
+            desc: '回飯店領取行李後搭 2 台計程車約 15 分鐘抵達機場，辦理報到並搭乘星宇 JX303 18:50 起飛返台。',
             query: '那覇空港 国際線旅客ターミナル Okinawa',
             x: 158, y: 348,
             nextTravel: ''

@@ -6,7 +6,7 @@
   <title>home — OKINAWA 2026 | A Slow Coastal Journal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       /* 指定三色色票與不同透明度層次 */
@@ -72,17 +72,191 @@
     }
 
     /* =========================================
-       頂部固定導覽列（54px）
+       HOME HERO（日系留白編輯排版 + 波光水紋色塊）
     ========================================= */
-    .site-nav {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      height: 54px;
-      background: rgba(242, 240, 235, 0.90);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--navy-14);
+    .hero-section {
+      padding: 14px 0 38px;
+      margin-bottom: 32px;
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .hero-meta-line {
+      width: 24px;
+      height: 1px;
+      background-color: var(--accent-teal);
+    }
+
+    .hero-meta-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--navy-70);
+    }
+
+    .hero-editorial-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 680px) {
+      .hero-editorial-grid {
+        grid-template-columns: 1fr 1.05fr;
+        align-items: end;
+        gap: 40px;
+        margin-bottom: 34px;
+      }
+    }
+
+    .hero-title-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(48px, 10vw, 66px);
+      font-weight: 600;
+      line-height: 0.92;
+      color: var(--accent-navy);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--accent-teal);
+      margin-top: 10px;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-poetic-note {
+      font-size: 13.5px;
+      color: var(--ink-body);
+      line-height: 1.95;
+      letter-spacing: 0.04em;
+    }
+
+    /* 波光結晶藍水紋色塊（純程式化離線水波光影 + 日系人文排版） */
+    .hero-water-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 270px;
+      background: linear-gradient(155deg, #5BA8B8 0%, #68ACB9 45%, #3F7D96 100%);
+      box-shadow: 0 14px 34px rgba(28, 43, 94, 0.10);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 36px 22px;
+      color: #FFFFFF;
+    }
+
+    @media (min-width: 680px) {
+      .hero-water-card {
+        min-height: 310px;
+        padding: 44px 32px;
+      }
+    }
+
+    .hero-water-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      animation: waterDrift 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes waterDrift {
+      0% {
+        transform: scale(1.02) translate(0, 0);
+      }
+      100% {
+        transform: scale(1.08) translate(-1.5%, -1.5%);
+      }
+    }
+
+    .hero-water-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(28, 43, 94, 0.24) 0%, rgba(28, 43, 94, 0.44) 100%);
+      pointer-events: none;
+    }
+
+    .hero-water-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .water-bracket-tag {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 12.5px;
+      letter-spacing: 0.22em;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 18px;
+    }
+
+    .water-main-date {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(32px, 7vw, 44px);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      line-height: 1.1;
+      color: #FFFFFF;
+      text-shadow: 0 2px 14px rgba(28, 43, 94, 0.28);
+    }
+
+    .water-en-caption {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.90);
+      margin-top: 8px;
+    }
+
+    .water-asterisk {
+      margin: 16px 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.78);
+      letter-spacing: 0.2em;
+    }
+
+    .water-route-line {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .water-sub-meta {
+      margin-top: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
     }
 
     .nav-inner {
@@ -936,6 +1110,7 @@
       flex: 1;
       text-align: center;
       padding: 0 6px;
+      min-width: 64px;
     }
 
     .flight-line::before {
@@ -947,225 +1122,11 @@
     }
 
     .flight-line span {
+      display: inline-block;
       font-size: 11px;
       color: var(--accent-teal);
-      font-weight: 500;
-    }
-
-    .stay-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    @media (max-width: 680px) {
-      .stay-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .stay-card {
-      background: var(--surface-white);
-      border-radius: 12px;
-      border: 1px solid var(--navy-14);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .stay-tag {
-      display: inline-block;
-      background: var(--teal-18);
-      color: var(--accent-navy);
-      font-size: 11.5px;
       font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .stay-title {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--accent-navy);
-      line-height: 1.4;
-    }
-
-    .stay-sub {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
-
-    .stay-addr-box {
-      margin-top: 10px;
-      padding: 10px 12px;
-      background: var(--navy-04);
-      border-radius: 8px;
-      font-size: 12.5px;
-      color: var(--ink-body);
-      line-height: 1.65;
-    }
-
-    .stay-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-copy {
-      appearance: none;
-      background: var(--navy-08);
-      border: none;
-      border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--accent-navy);
-      transition: all 0.2s ease;
-    }
-
-    .btn-copy:hover {
-      background: var(--accent-navy);
-      color: #FFFFFF;
-    }
-
-    .drive-note-card {
-      background: var(--teal-10);
-      border: 1px solid var(--teal-28);
-      border-left: 3.5px solid var(--accent-teal);
-      border-radius: 12px;
-      padding: 20px 22px;
-    }
-
-    .drive-note-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--accent-navy);
-      margin-bottom: 12px;
-    }
-
-    .drive-note-title span {
-      background: var(--surface-white);
-      color: var(--accent-navy);
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-
-    .drive-note-list {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px 20px;
-      font-size: 13px;
-      color: var(--ink-body);
-      line-height: 1.7;
-    }
-
-    @media (max-width: 640px) {
-      .drive-note-list {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .drive-note-list li {
-      position: relative;
-      padding-left: 14px;
-    }
-
-    .drive-note-list li strong {
-      color: var(--accent-navy);
-    }
-
-    .drive-note-list li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 9px;
-      width: 4.5px;
-      height: 4.5px;
-      border-radius: 50%;
-      background-color: var(--accent-teal);
-    }
-
-    /* =========================================
-       PACKING 分頁（純閱讀雜誌三色透明度卡片）
-    ========================================= */
-    .packing-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    @media (max-width: 680px) {
-      .packing-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .pack-card {
-      background: var(--surface-white);
-      border-radius: 12px;
-      border: 1px solid var(--navy-14);
-      overflow: hidden;
-    }
-
-    .pack-card-header {
-      background: var(--navy-04);
-      border-bottom: 1px solid var(--navy-08);
-      padding: 13px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .pack-card.teal-tone .pack-card-header {
-      background: var(--teal-10);
-    }
-
-    .pack-card-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pack-num {
-      font-family: 'Inter', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      color: #FFFFFF;
-      background: var(--accent-navy);
-      padding: 2px 7px;
-      border-radius: 4px;
-    }
-
-    .pack-card.teal-tone .pack-num {
-      background: var(--accent-teal);
-    }
-
-    .pack-card-header h3 {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--accent-navy);
-    }
-
-    .pack-badge {
-      color: var(--ink-muted);
-      font-family: 'Inter', sans-serif;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      letter-spacing: 0.03em;
       white-space: nowrap;
     }
 
@@ -1226,33 +1187,7 @@
       transform: translateX(-50%) translateY(0);
     }
   </style>
-</head>
-<body>
-
-  <!-- 頂部固定導覽列（54px） -->
-  <header class="site-nav">
-    <div class="nav-inner">
-      <button type="button" class="brand-btn" data-view-target="main" data-scroll-target="top">
-        <span class="brand-dot"></span>
-        <span>home</span>
-      </button>
-
-      <nav class="nav-tabs" role="tablist" aria-label="主分頁導覽">
-        <button type="button" class="nav-tab-btn active" role="tab" aria-selected="true" data-view-target="main" data-scroll-target="itinerary">ITINERARY</button>
-        <button type="button" class="nav-tab-btn" role="tab" aria-selected="false" data-view-target="stay" data-scroll-target="top">STAY</button>
-        <button type="button" class="nav-tab-btn" role="tab" aria-selected="false" data-view-target="packing" data-scroll-target="top">PACKING</button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="main-container">
-
-    <!-- =====================================
-         主頁面：HOME 封面 + ITINERARY 行程同頁
-    ====================================== -->
-    <div id="view-main" class="view-panel active">
-
-      <!-- 封面 Hero（日系文青雜誌錯落排版 + 襯線雙色塊零遮蔽） -->
+      <!-- 封面 Hero（日系留白排版 + 波光水紋色塊） -->
       <section class="hero-section">
         <div class="hero-meta-bar">
           <span class="hero-meta-line"></span>
@@ -1269,17 +1204,43 @@
           </p>
         </div>
 
-        <!-- 建築感交錯雙色塊：保留襯線數字與英文，深藍文字靠右留出左側安全區 -->
-        <div class="hero-overlap-stage">
-          <div class="block-navy">
-            <div class="block-navy-kicker">VOL. 08 · ISLAND ROAD TRIP</div>
-            <div class="block-navy-date">12.17 — 12.24</div>
-            <div class="block-navy-route">Naha · Yomitan · Motobu</div>
-          </div>
+        <!-- 清透結晶藍水波光影色塊 -->
+        <div class="hero-water-card">
+          <svg class="hero-water-svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <filter id="crystal-caustics" x="-10%" y="-10%" width="120%" height="120%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.022 0.032" numOctaves="3" seed="14" result="noise" />
+                <feColorMatrix type="matrix" values="
+                  0 0 0 0 0.88
+                  0 0 0 0 0.96
+                  0 0 0 0 0.99
+                  0 0 0 1.4 -0.45" in="noise" result="causticLines" />
+                <feGaussianBlur stdDeviation="0.8" in="causticLines" result="softCaustics" />
+              </filter>
+              <linearGradient id="waterBaseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#76BCC9" />
+                <stop offset="52%" stop-color="#5AA2B4" />
+                <stop offset="100%" stop-color="#356888" />
+              </linearGradient>
+            </defs>
+            <rect width="800" height="450" fill="url(#waterBaseGrad)" />
+            <rect width="800" height="450" filter="url(#crystal-caustics)" opacity="0.52" />
+            <g fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.2">
+              <path d="M-20,90 Q140,60 280,105 T580,95 T840,115" />
+              <path d="M-30,175 Q180,210 350,165 T660,190 T850,160" />
+              <path d="M-10,265 Q160,235 330,280 T640,255 T830,285" />
+              <path d="M-20,355 Q190,385 380,340 T690,370 T840,345" />
+            </g>
+          </svg>
+          <div class="hero-water-vignette"></div>
 
-          <div class="block-teal">
-            <div class="block-teal-title">SELF-DRIVE &amp;<br />COASTAL WALK</div>
-            <div class="block-teal-meta">8 Days · 2 Cars<br />Curated Route</div>
+          <div class="hero-water-inner">
+            <div class="water-bracket-tag">[ &nbsp;海風慢行 · 島嶼冬日&nbsp; ]</div>
+            <div class="water-main-date">2026.12.17 — 12.24</div>
+            <div class="water-en-caption">May every mile be filled with coastal light</div>
+            <div class="water-asterisk">✳</div>
+            <div class="water-route-line">Naha · Yomitan · Motobu · Kouri</div>
+            <div class="water-sub-meta">8 Days · 2 Cars · Curated Route</div>
           </div>
         </div>
       </section>
@@ -1377,7 +1338,7 @@
                 <span>臺中國際機場 RMQ T2</span>
               </div>
               <div class="flight-line">
-                <span class="num-upright">1 小時 30 分</span>
+                <span class="num-upright">1h 30m</span>
               </div>
               <div class="flight-port" style="text-align: right;">
                 <strong class="num-upright">19:30</strong>
@@ -1399,7 +1360,7 @@
                 <span>那霸機場 OKA 國際線</span>
               </div>
               <div class="flight-line">
-                <span class="num-upright">1 小時 50 分</span>
+                <span class="num-upright">1h 50m</span>
               </div>
               <div class="flight-port" style="text-align: right;">
                 <strong class="num-upright">19:40</strong>
@@ -1422,7 +1383,6 @@
           <li><strong>取還車與加油：</strong>Day 2 08:33 於 Orix Car Share 新都心取兩台車；Day 6 18:08 還車前請於 17:30 前加滿 Regular（紅色油槍）汽油。</li>
           <li><strong>熱門體驗預約：</strong>Day 4 百年古家大家（11:00 開門提早報到）、Orion 啤酒名護工廠（採完全事前預約制）及 Day 6 幸福鬆餅（現場候位）。</li>
           <li><strong>停車與巷弄提示：</strong>Day 2 港川外人住宅巷弄狹窄建議停外圍停車場；Day 3 北谷日落請於 17:00 前停妥「北谷町美浜公共停車場」。</li>
-          <li><strong>市區兩台計程車策略：</strong>Day 7 首里城與 Day 8 往返機場為無租車日，8 人分乘兩台計程車省時又輕鬆；hoppepan 麵包店僅收日幣現金。</li>
         </ul>
       </article>
     </div>
